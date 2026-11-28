@@ -1,0 +1,57 @@
+{
+  "description": "A long title shrinks from 80px; an even longer one bottoms out at minFontSize and is truncated with an ellipsis",
+  "values": {},
+  "scene": {
+    "background": { "type": "solid", "color": "#fafaf9" },
+    "layers": [
+      {
+        "id": "guide-a",
+        "type": "rect",
+        "x": 80,
+        "y": 60,
+        "width": 1040,
+        "height": 220,
+        "fill": { "type": "solid", "color": "#e7e5e4" }
+      },
+      {
+        "id": "shrinks",
+        "type": "text",
+        "x": 80,
+        "y": 60,
+        "width": 1040,
+        "height": 220,
+        "text": "How we cut our image rendering costs by ninety percent without changing a single template",
+        "fontFamily": "Playfair Display",
+        "fontWeight": 700,
+        "fontSize": 80,
+        "minFontSize": 36,
+        "maxLines": 2,
+        "lineHeight": 1.15,
+        "color": "#1c1917"
+      },
+      {
+        "id": "guide-b",
+        "type": "rect",
+        "x": 80,
+        "y": 340,
+        "width": 1040,
+        "height": 230,
+        "fill": { "type": "solid", "color": "#e7e5e4" }
+      },
+      {
+        "id": "truncates",
+        "type": "text",
+        "x": 80,
+        "y": 340,
+        "width": 1040,
+        "height": 230,
+        "text": "This title is far too long to ever fit in the space it has been given, so after shrinking all the way down to the minimum font size the renderer has no choice but to cut it off and finish the last visible line with an ellipsis so readers know there is more",
+        "fontFamily": "Playfair Display",
+        "fontSize": 64,
+        "minFontSize": 40,
+        "maxLines": 3,
+        "color": "#44403c"
+      }
+    ]
+  }
+}

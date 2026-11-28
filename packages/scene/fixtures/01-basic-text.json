@@ -1,0 +1,38 @@
+{
+  "description": "Solid background with a title that wraps onto two lines at full size",
+  "values": {},
+  "scene": {
+    "background": { "type": "solid", "color": "#0f172a" },
+    "layers": [
+      {
+        "id": "title",
+        "type": "text",
+        "x": 80,
+        "y": 80,
+        "width": 1040,
+        "height": 300,
+        "text": "Design your social cards once, then render any of them from a URL",
+        "fontFamily": "Inter",
+        "fontWeight": 700,
+        "fontSize": 72,
+        "minFontSize": 40,
+        "maxLines": 3,
+        "color": "#f8fafc"
+      },
+      {
+        "id": "footer",
+        "type": "text",
+        "x": 80,
+        "y": 520,
+        "width": 1040,
+        "height": 40,
+        "text": "cardboard.dev",
+        "fontFamily": "Inter",
+        "fontSize": 32,
+        "minFontSize": 32,
+        "maxLines": 1,
+        "color": "#94a3b8"
+      }
+    ]
+  }
+}
