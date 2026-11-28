@@ -1,0 +1,14 @@
+{
+  "name": "cardboard-url",
+  "version": "0.0.0",
+  "private": false,
+  "description": "Build signed Cardboard card URLs",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  }
+}
