@@ -1,0 +1,58 @@
+{
+  "description": "Overlapping layers drawn in order with opacity; a hidden layer must not appear; contain-fitted image",
+  "values": {},
+  "scene": {
+    "background": { "type": "solid", "color": "#f1f5f9" },
+    "layers": [
+      {
+        "id": "red",
+        "type": "rect",
+        "x": 120,
+        "y": 120,
+        "width": 360,
+        "height": 360,
+        "fill": { "type": "solid", "color": "#ef4444" }
+      },
+      {
+        "id": "blue",
+        "type": "rect",
+        "x": 300,
+        "y": 200,
+        "width": 360,
+        "height": 360,
+        "cornerRadius": 180,
+        "opacity": 0.6,
+        "fill": { "type": "solid", "color": "#3b82f6" }
+      },
+      {
+        "id": "hidden",
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 630,
+        "visible": false,
+        "fill": { "type": "solid", "color": "#000000" }
+      },
+      {
+        "id": "frame",
+        "type": "rect",
+        "x": 740,
+        "y": 140,
+        "width": 360,
+        "height": 360,
+        "fill": { "type": "solid", "color": "#cbd5e1" }
+      },
+      {
+        "id": "contained",
+        "type": "image",
+        "x": 740,
+        "y": 140,
+        "width": 360,
+        "height": 360,
+        "src": "fixture:photo",
+        "fit": "contain"
+      }
+    ]
+  }
+}

@@ -5,10 +5,55 @@
   "description": "Scene schema, types and drawScene shared by editor and API",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "default": "./dist/schema.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./draw": {
+      "types": "./dist/draw-scene.d.ts",
+      "default": "./dist/draw-scene.js"
+    },
+    "./parse": {
+      "types": "./dist/utils/parse-scene.util.d.ts",
+      "default": "./dist/utils/parse-scene.util.js"
+    },
+    "./placeholders": {
+      "types": "./dist/utils/placeholders.util.d.ts",
+      "default": "./dist/utils/placeholders.util.js"
+    },
+    "./text-layout": {
+      "types": "./dist/utils/text-layout.util.d.ts",
+      "default": "./dist/utils/text-layout.util.js"
+    },
+    "./geometry": {
+      "types": "./dist/utils/geometry.util.d.ts",
+      "default": "./dist/utils/geometry.util.js"
+    },
+    "./font": {
+      "types": "./dist/utils/font.util.d.ts",
+      "default": "./dist/utils/font.util.js"
+    }
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
-  }
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc --noEmit",
+    "test": "vitest run",
+    "render:fixtures": "node node/render-fixtures.ts",
+    "test:update-snapshots": "UPDATE_SNAPSHOTS=1 vitest run test/render-snapshots.test.ts"
+  },
+  "dependencies": {
+    "@cardboard/fonts": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  },
+  "files": [
+    "dist"
+  ]
 }
