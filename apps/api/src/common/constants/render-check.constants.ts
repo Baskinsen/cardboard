@@ -1,4 +1,5 @@
 export const RENDER_CHECK_SCENE = {
+  version: 1,
   background: {
     type: 'linear-gradient',
     angle: 135,

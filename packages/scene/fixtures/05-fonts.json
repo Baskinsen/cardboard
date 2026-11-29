@@ -2,6 +2,7 @@
   "description": "Every bundled family at weights 400 and 700, to catch font registration problems",
   "values": {},
   "scene": {
+    "version": 1,
     "background": { "type": "solid", "color": "#ffffff" },
     "layers": [
       {

@@ -21,6 +21,14 @@
       "types": "./dist/utils/parse-scene.util.d.ts",
       "default": "./dist/utils/parse-scene.util.js"
     },
+    "./migrate": {
+      "types": "./dist/utils/migrate-scene.util.d.ts",
+      "default": "./dist/utils/migrate-scene.util.js"
+    },
+    "./constants": {
+      "types": "./dist/constants.d.ts",
+      "default": "./dist/constants.js"
+    },
     "./placeholders": {
       "types": "./dist/utils/placeholders.util.d.ts",
       "default": "./dist/utils/placeholders.util.js"

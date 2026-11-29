@@ -1,6 +1,6 @@
 import { FONT_FAMILIES, FONT_WEIGHTS } from '@cardboard/fonts/manifest';
 import { z } from 'zod';
-import { CARD_HEIGHT, CARD_WIDTH, HEX_COLOR_PATTERN } from './constants.ts';
+import { CARD_HEIGHT, CARD_WIDTH, HEX_COLOR_PATTERN, SCENE_VERSION } from './constants.ts';
 
 const color = z.string().regex(HEX_COLOR_PATTERN, 'Expected a hex colour such as #0f172a');
 const unitInterval = z.number().min(0).max(1);
@@ -72,6 +72,7 @@ export const layerSchema = z.discriminatedUnion('type', [
 
 export const sceneSchema = z
   .object({
+    version: z.literal(SCENE_VERSION),
     width: z.number().int().positive().default(CARD_WIDTH),
     height: z.number().int().positive().default(CARD_HEIGHT),
     background: fillSchema,
@@ -81,3 +82,7 @@ export const sceneSchema = z
     message: 'Layer ids must be unique',
     path: ['layers'],
   });
+
+export const versionedSceneSchema = z.looseObject({
+  version: z.number().int().min(0).optional(),
+});

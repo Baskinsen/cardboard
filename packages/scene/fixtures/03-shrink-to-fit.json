@@ -2,6 +2,7 @@
   "description": "A long title shrinks from 80px; an even longer one bottoms out at minFontSize and is truncated with an ellipsis",
   "values": {},
   "scene": {
+    "version": 1,
     "background": { "type": "solid", "color": "#fafaf9" },
     "layers": [
       {

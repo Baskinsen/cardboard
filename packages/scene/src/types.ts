@@ -8,6 +8,7 @@ import type {
   sceneSchema,
   solidFillSchema,
   textLayerSchema,
+  versionedSceneSchema,
 } from './schema.ts';
 
 export type Scene = z.output<typeof sceneSchema>;
@@ -19,6 +20,10 @@ export type ImageLayer = z.output<typeof imageLayerSchema>;
 export type Fill = z.output<typeof fillSchema>;
 export type SolidFill = z.output<typeof solidFillSchema>;
 export type LinearGradientFill = z.output<typeof linearGradientFillSchema>;
+
+export type VersionedScene = z.output<typeof versionedSceneSchema>;
+
+export type SceneMigration = (scene: VersionedScene) => VersionedScene;
 
 export type PlaceholderValues = Readonly<Record<string, string>>;
 
