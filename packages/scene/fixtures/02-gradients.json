@@ -2,7 +2,7 @@
   "description": "135deg gradient background, a rounded rect with its own gradient, and a three-stop vertical band",
   "values": {},
   "scene": {
-    "version": 1,
+    "version": 2,
     "background": {
       "type": "linear-gradient",
       "angle": 135,

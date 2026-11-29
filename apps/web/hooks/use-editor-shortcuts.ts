@@ -34,6 +34,11 @@ export function useEditorShortcuts(onSave: () => void): void {
       return;
     }
     if (!state.selectedId) return;
+    if (key === 'enter') {
+      event.preventDefault();
+      state.startEditing(state.selectedId);
+      return;
+    }
     if (key === 'delete' || key === 'backspace') {
       event.preventDefault();
       state.removeLayer(state.selectedId);

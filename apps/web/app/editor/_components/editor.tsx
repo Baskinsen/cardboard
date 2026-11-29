@@ -7,8 +7,8 @@ import { createEditorStore } from '@/stores/editor-store';
 import { EditorStoreContext } from '@/stores/editor-store.context';
 import type { EditorInit } from '@/types/editor-store.types';
 import { EditorCanvas } from './editor-canvas';
+import { FieldsPanel } from './fields-panel';
 import { LayersPanel } from './layers-panel';
-import { PreviewPanel } from './preview-panel';
 import { PropertiesPanel } from './properties-panel';
 import { Toolbar } from './toolbar';
 
@@ -53,7 +53,7 @@ function EditorShell({ signedIn }: { signedIn: boolean }) {
         </main>
         <aside className="flex flex-col gap-6 overflow-y-auto border-l border-neutral-800 p-3">
           <PropertiesPanel />
-          <PreviewPanel />
+          <FieldsPanel />
         </aside>
       </div>
     </div>

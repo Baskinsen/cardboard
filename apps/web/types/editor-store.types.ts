@@ -14,6 +14,7 @@ export interface EditorState {
   readonly scene: Scene;
   readonly savedScene: Scene;
   readonly selectedId: string | null;
+  readonly editingId: string | null;
   readonly hoveredId: string | null;
   readonly history: History;
   readonly coalesceKey: string | null;
@@ -32,6 +33,8 @@ export interface EditorActions {
   moveLayer(id: string, direction: LayerOrderDirection): void;
   nudge(dx: number, dy: number): void;
   select(id: string | null): void;
+  startEditing(id: string): void;
+  stopEditing(): void;
   hover(id: string | null): void;
   beginGesture(): void;
   updateGesture(layerId: string, box: Box, guides: readonly Guide[]): void;

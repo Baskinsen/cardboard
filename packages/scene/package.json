@@ -29,9 +29,9 @@
       "types": "./dist/constants.d.ts",
       "default": "./dist/constants.js"
     },
-    "./placeholders": {
-      "types": "./dist/utils/placeholders.util.d.ts",
-      "default": "./dist/utils/placeholders.util.js"
+    "./fields": {
+      "types": "./dist/utils/fields.util.d.ts",
+      "default": "./dist/utils/fields.util.js"
     },
     "./text-layout": {
       "types": "./dist/utils/text-layout.util.d.ts",

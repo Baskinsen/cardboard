@@ -62,10 +62,38 @@ test('deletes the selected layer and brings it back with undo', async ({ page })
   await expect(layers.getByText('Rectangle')).toHaveCount(1);
 });
 
-test('previews a placeholder with a sample value', async ({ page }) => {
+test('types into a text layer directly on the canvas', async ({ page }) => {
   await page.goto('/editor');
-  const preview = page.getByRole('region', { name: 'Preview' });
-  await preview.getByLabel('{{title}}').fill('Hello from Cardboard');
-  await preview.getByLabel('Show sample values').check();
-  await expect(preview.getByLabel('Show sample values')).toBeChecked();
+  await page.getByRole('button', { name: 'Text', exact: true }).click();
+
+  const editor = page.getByRole('textbox', { name: 'Edit text' });
+  await expect(editor).toBeFocused();
+  await page.keyboard.type('Hello canvas');
+  await page.keyboard.press('Enter');
+
+  await expect(editor).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Layers' })).toContainText('Text');
+  await expect(
+    page.getByRole('region', { name: 'Properties' }).locator('textarea').first(),
+  ).toHaveValue('Hello canvas');
+
+  const point = await canvasPoint(page, 600, 315);
+  await page.mouse.dblclick(point.x, point.y);
+  await expect(editor).toHaveValue('Hello canvas');
+});
+
+test('makes a layer fillable from the URL and previews a value', async ({ page }) => {
+  await page.goto('/editor');
+  const fields = page.getByRole('region', { name: 'URL fields' });
+  await expect(fields.getByLabel('?title=')).toBeVisible();
+
+  const footer = await canvasPoint(page, 300, 525);
+  await page.mouse.click(footer.x, footer.y);
+  await page.getByLabel('Fill from URL').check();
+  await expect(page.getByLabel('URL key')).toHaveValue('footer');
+  await expect(fields.getByLabel('?footer=')).toBeVisible();
+
+  await fields.getByLabel('?title=').fill('Hello from Cardboard');
+  await fields.getByLabel('Preview').check();
+  await expect(fields.getByLabel('Preview')).toBeChecked();
 });

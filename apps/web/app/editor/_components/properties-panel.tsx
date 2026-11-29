@@ -1,13 +1,16 @@
 'use client';
 
 import { FONT_FAMILIES, FONT_WEIGHTS } from '@cardboard/fonts/manifest';
-import type { ImageLayer, Layer, RectLayer, TextLayer } from '@cardboard/scene/types';
+import { uniqueFieldKey } from '@cardboard/scene/fields';
+import type { ImageLayer, Layer, RectLayer, Scene, TextLayer } from '@cardboard/scene/types';
 import { useEditorStore } from '@/hooks/use-editor-store';
+import { layerLabel } from '@/lib/editor/layer-factory.util';
 import { findLayer } from '@/lib/editor/scene-edit.util';
 import { FillField } from './fields/fill-field';
 import { NumberField } from './fields/number-field';
 import { SelectField } from './fields/select-field';
 import { ColorField } from './fields/color-field';
+import { FieldToggle } from './fields/field-toggle';
 import { TextField } from './fields/text-field';
 
 const FAMILY_OPTIONS = FONT_FAMILIES.map((family) => ({ value: family, label: family }));
@@ -32,9 +35,19 @@ const FIT_OPTIONS = [
 
 type Update<T extends Layer> = (next: T, field: string) => void;
 
+function suggestKey(scene: Scene, layer: Layer): string {
+  const taken = new Set(
+    scene.layers.flatMap((other) =>
+      other.id !== layer.id && other.type !== 'rect' && other.field ? [other.field.key] : [],
+    ),
+  );
+  return uniqueFieldKey(layerLabel(layer), taken);
+}
+
 export function PropertiesPanel() {
   const layer = useEditorStore((state) => findLayer(state.scene, state.selectedId));
-  const background = useEditorStore((state) => state.scene.background);
+  const scene = useEditorStore((state) => state.scene);
+  const background = scene.background;
   const updateLayer = useEditorStore((state) => state.updateLayer);
   const setBackground = useEditorStore((state) => state.setBackground);
 
@@ -86,8 +99,12 @@ export function PropertiesPanel() {
         />
       </div>
       {layer.type === 'rect' && <RectFields layer={layer} update={update} />}
-      {layer.type === 'text' && <TextFields layer={layer} update={update} />}
-      {layer.type === 'image' && <ImageFields layer={layer} update={update} />}
+      {layer.type === 'text' && (
+        <TextFields layer={layer} update={update} suggestedKey={() => suggestKey(scene, layer)} />
+      )}
+      {layer.type === 'image' && (
+        <ImageFields layer={layer} update={update} suggestedKey={() => suggestKey(scene, layer)} />
+      )}
     </section>
   );
 }
@@ -110,15 +127,27 @@ function RectFields({ layer, update }: { layer: RectLayer; update: Update<RectLa
   );
 }
 
-function TextFields({ layer, update }: { layer: TextLayer; update: Update<TextLayer> }) {
+function TextFields({
+  layer,
+  update,
+  suggestedKey,
+}: {
+  layer: TextLayer;
+  update: Update<TextLayer>;
+  suggestedKey: () => string;
+}) {
   return (
     <>
       <TextField
-        label="Text"
+        label={layer.field ? 'Default text' : 'Text'}
         multiline
         value={layer.text}
-        placeholder="Use {{title}} for a placeholder"
         onChange={(text) => update({ ...layer, text }, 'text')}
+      />
+      <FieldToggle
+        field={layer.field}
+        suggestedKey={suggestedKey}
+        onChange={(field) => update({ ...layer, field }, 'field')}
       />
       <SelectField
         label="Font"
@@ -186,14 +215,27 @@ function TextFields({ layer, update }: { layer: TextLayer; update: Update<TextLa
   );
 }
 
-function ImageFields({ layer, update }: { layer: ImageLayer; update: Update<ImageLayer> }) {
+function ImageFields({
+  layer,
+  update,
+  suggestedKey,
+}: {
+  layer: ImageLayer;
+  update: Update<ImageLayer>;
+  suggestedKey: () => string;
+}) {
   return (
     <>
       <TextField
-        label="Image URL"
+        label={layer.field ? 'Default image URL' : 'Image URL'}
         value={layer.src}
-        placeholder="https://… or {{avatar}}"
+        placeholder="https://…"
         onChange={(src) => update({ ...layer, src }, 'src')}
+      />
+      <FieldToggle
+        field={layer.field}
+        suggestedKey={suggestedKey}
+        onChange={(field) => update({ ...layer, field }, 'field')}
       />
       <div className="grid grid-cols-2 gap-2">
         <SelectField

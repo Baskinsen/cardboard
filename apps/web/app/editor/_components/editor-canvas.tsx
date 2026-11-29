@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type PointerEvent } from 'react';
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react';
 import {
   HANDLE_CURSORS,
   HANDLE_SIZE_PX,
@@ -17,6 +17,7 @@ import { renderFrame } from '@/lib/editor/render-frame.util';
 import { findLayer } from '@/lib/editor/scene-edit.util';
 import { snapMove, snapResize, snapTargets } from '@/lib/editor/snap.util';
 import type { Gesture } from '@/types/editor.types';
+import { TextEditOverlay } from './text-edit-overlay';
 
 export function EditorCanvas() {
   const store = useEditorStoreApi();
@@ -132,6 +133,14 @@ export function EditorCanvas() {
     state.updateGesture(gesture.layerId, roundBox(result.box), result.guides);
   };
 
+  const handleDoubleClick = (event: MouseEvent<HTMLCanvasElement>) => {
+    if (previewing) return;
+    const state = store.getState();
+    const point = scenePoint(event.currentTarget, state.scene.width, event.nativeEvent);
+    const id = hitTestLayer(state.scene, point);
+    if (id) state.startEditing(id);
+  };
+
   const finishGesture = (event: PointerEvent<HTMLCanvasElement>) => {
     if (!gestureRef.current) return;
     gestureRef.current = null;
@@ -142,17 +151,23 @@ export function EditorCanvas() {
   };
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-label="Card canvas"
-      data-testid="editor-canvas"
-      className="block w-full max-w-[1200px] rounded-md shadow-2xl shadow-black/40 touch-none"
+    <div
+      className="relative w-full max-w-[1200px] [container-type:inline-size]"
       style={{ aspectRatio: `${width} / ${height}` }}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={finishGesture}
-      onPointerCancel={finishGesture}
-      onPointerLeave={() => store.getState().hover(null)}
-    />
+    >
+      <canvas
+        ref={canvasRef}
+        aria-label="Card canvas"
+        data-testid="editor-canvas"
+        className="absolute inset-0 block h-full w-full rounded-md shadow-2xl shadow-black/40 touch-none"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishGesture}
+        onPointerCancel={finishGesture}
+        onPointerLeave={() => store.getState().hover(null)}
+        onDoubleClick={handleDoubleClick}
+      />
+      <TextEditOverlay />
+    </div>
   );
 }

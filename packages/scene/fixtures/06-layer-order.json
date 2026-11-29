@@ -2,7 +2,7 @@
   "description": "Overlapping layers drawn in order with opacity; a hidden layer must not appear; contain-fitted image",
   "values": {},
   "scene": {
-    "version": 1,
+    "version": 2,
     "background": { "type": "solid", "color": "#f1f5f9" },
     "layers": [
       {

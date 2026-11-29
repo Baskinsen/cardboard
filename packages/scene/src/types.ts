@@ -2,6 +2,7 @@ import type { z } from 'zod';
 import type {
   fillSchema,
   imageLayerSchema,
+  layerFieldSchema,
   layerSchema,
   linearGradientFillSchema,
   rectLayerSchema,
@@ -25,7 +26,16 @@ export type VersionedScene = z.output<typeof versionedSceneSchema>;
 
 export type SceneMigration = (scene: VersionedScene) => VersionedScene;
 
-export type PlaceholderValues = Readonly<Record<string, string>>;
+export type LayerField = z.output<typeof layerFieldSchema>;
+
+export type FieldValues = Readonly<Record<string, string>>;
+
+export interface SceneField {
+  readonly key: string;
+  readonly type: 'text' | 'image';
+  readonly layerId: string;
+  readonly defaultValue: string;
+}
 
 export interface Box {
   readonly x: number;
@@ -107,6 +117,6 @@ export interface SceneContext<TImage extends SceneImage> {
 }
 
 export interface RenderData<TImage extends SceneImage> {
-  readonly values: PlaceholderValues;
+  readonly values: FieldValues;
   readonly images: ReadonlyMap<string, TImage>;
 }

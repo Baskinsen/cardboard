@@ -26,7 +26,7 @@ export function createLayer(type: LayerType, scene: Scene, id: string): Layer {
       ...centered(800, 160),
       type,
       name: 'Text',
-      text: 'Your title',
+      text: 'Your text',
       fontFamily: 'Inter',
       fontWeight: 700,
       fontSize: 64,

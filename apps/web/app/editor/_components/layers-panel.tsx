@@ -34,6 +34,11 @@ export function LayersPanel() {
               >
                 <span className="mr-2 text-xs uppercase text-neutral-500">{layer.type}</span>
                 {label}
+                {layer.type !== 'rect' && layer.field && (
+                  <span className="ml-2 rounded bg-amber-500/15 px-1 font-mono text-[10px] text-amber-300">
+                    ?{layer.field.key}
+                  </span>
+                )}
               </button>
               <IconButton
                 label={`${layer.visible ? 'Hide' : 'Show'} ${label}`}

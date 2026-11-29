@@ -61,4 +61,24 @@ describe('editor store', () => {
     store.getState().undo();
     expect(store.getState().scene).toBe(store.getState().savedScene);
   });
+
+  it('starts typing straight away in a new text layer and stops on undo', () => {
+    const store = setup();
+    store.getState().addLayer('text');
+    expect(store.getState().editingId).toBe('layer-1');
+
+    store.getState().undo();
+    expect(store.getState().editingId).toBeNull();
+  });
+
+  it('only starts in-place editing for text layers', () => {
+    const store = setup();
+    store.getState().addLayer('rect');
+    store.getState().startEditing('layer-1');
+    expect(store.getState().editingId).toBeNull();
+
+    store.getState().startEditing('title');
+    expect(store.getState().editingId).toBe('title');
+    expect(store.getState().selectedId).toBe('title');
+  });
 });

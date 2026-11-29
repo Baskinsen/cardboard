@@ -3,7 +3,7 @@ import type { Scene } from '@cardboard/scene/types';
 
 export function createStarterScene(): Scene {
   return parseScene({
-    version: 1,
+    version: 2,
     background: {
       type: 'linear-gradient',
       angle: 135,
@@ -21,7 +21,8 @@ export function createStarterScene(): Scene {
         y: 80,
         width: 1040,
         height: 300,
-        text: '{{title}}',
+        text: 'How I built Cardboard',
+        field: { key: 'title' },
         fontFamily: 'Inter',
         fontWeight: 700,
         fontSize: 80,

@@ -39,6 +39,7 @@ export function createEditorStore(init: EditorInit, newId: () => string): Editor
       scene: init.scene,
       savedScene: init.scene,
       selectedId: null,
+      editingId: null,
       hoveredId: null,
       history: EMPTY_HISTORY,
       coalesceKey: null,
@@ -54,11 +55,11 @@ export function createEditorStore(init: EditorInit, newId: () => string): Editor
       addLayer: (type) => {
         const layer = createLayer(type, get().scene, newId());
         commit(addLayer(get().scene, layer));
-        set({ selectedId: layer.id });
+        set({ selectedId: layer.id, editingId: layer.type === 'text' ? layer.id : null });
       },
       removeLayer: (id) => {
         commit(removeLayer(get().scene, id));
-        if (get().selectedId === id) set({ selectedId: null });
+        if (get().selectedId === id) set({ selectedId: null, editingId: null });
       },
       moveLayer: (id, direction) => commit(moveLayer(get().scene, id, direction)),
       nudge: (dx, dy) => {
@@ -70,7 +71,17 @@ export function createEditorStore(init: EditorInit, newId: () => string): Editor
           `nudge:${layer.id}`,
         );
       },
-      select: (id) => set({ selectedId: id, coalesceKey: null }),
+      select: (id) =>
+        set({
+          selectedId: id,
+          coalesceKey: null,
+          editingId: get().editingId === id ? id : null,
+        }),
+      startEditing: (id) => {
+        if (findLayer(get().scene, id)?.type !== 'text') return;
+        set({ selectedId: id, editingId: id, coalesceKey: null });
+      },
+      stopEditing: () => set({ editingId: null, coalesceKey: null }),
       hover: (id) => {
         if (get().hoveredId !== id) set({ hoveredId: id });
       },
@@ -95,6 +106,7 @@ export function createEditorStore(init: EditorInit, newId: () => string): Editor
         set({
           ...step,
           coalesceKey: null,
+          editingId: null,
           selectedId: keepSelection(step.scene, state.selectedId),
         });
       },
@@ -106,6 +118,7 @@ export function createEditorStore(init: EditorInit, newId: () => string): Editor
         set({
           ...step,
           coalesceKey: null,
+          editingId: null,
           selectedId: keepSelection(step.scene, state.selectedId),
         });
       },

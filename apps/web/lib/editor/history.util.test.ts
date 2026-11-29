@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { EMPTY_HISTORY, recordHistory, redoHistory, undoHistory } from './history.util';
 
 const scene = (color: string): Scene => ({
-  version: 1,
+  version: 2,
   width: 1200,
   height: 630,
   background: { type: 'solid', color },

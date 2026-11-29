@@ -3,7 +3,7 @@ import type { Point } from '@/types/editor.types';
 export function scenePoint(
   canvas: HTMLCanvasElement,
   sceneWidth: number,
-  event: PointerEvent,
+  event: MouseEvent,
 ): Point {
   const rect = canvas.getBoundingClientRect();
   const unit = sceneWidth / rect.width;

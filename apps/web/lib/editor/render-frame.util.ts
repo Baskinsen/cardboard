@@ -1,9 +1,9 @@
 import { drawScene } from '@cardboard/scene/draw';
-import { resolveImageSources, substitutePlaceholders } from '@cardboard/scene/placeholders';
+import { layerImageSource, resolveImageSources } from '@cardboard/scene/fields';
 import type { EditorState } from '@/types/editor-store.types';
 import type { ImageCache } from '@/lib/editor/image-cache';
 import { drawOverlay } from '@/lib/editor/overlay.util';
-import { editModeValues, previewModeValues } from '@/lib/editor/placeholder-values.util';
+import { sampleFieldValues } from '@/lib/editor/field-values.util';
 import { findLayer } from '@/lib/editor/scene-edit.util';
 
 export function renderFrame(
@@ -22,11 +22,17 @@ export function renderFrame(
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, scene.width, scene.height);
 
-  const values = state.previewing
-    ? previewModeValues(scene, state.sampleValues)
-    : editModeValues(scene);
+  const values = state.previewing ? sampleFieldValues(state.sampleValues) : {};
   const loaded = images.resolve(resolveImageSources(scene, values));
-  drawScene<HTMLImageElement>(ctx, scene, { values, images: loaded });
+  const drawn = state.editingId
+    ? {
+        ...scene,
+        layers: scene.layers.map((layer) =>
+          layer.id === state.editingId ? { ...layer, visible: false } : layer,
+        ),
+      }
+    : scene;
+  drawScene<HTMLImageElement>(ctx, drawn, { values, images: loaded });
 
   if (state.previewing) return;
   const rect = canvas.getBoundingClientRect();
@@ -37,9 +43,7 @@ export function renderFrame(
     guides: state.guides,
     emptyImages: scene.layers.filter(
       (layer) =>
-        layer.type === 'image' &&
-        layer.visible &&
-        !loaded.has(substitutePlaceholders(layer.src, values).trim()),
+        layer.type === 'image' && layer.visible && !loaded.has(layerImageSource(layer, values)),
     ),
     unit: rect.width > 0 ? scene.width / rect.width : 1,
   });

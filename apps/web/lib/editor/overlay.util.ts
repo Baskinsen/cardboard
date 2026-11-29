@@ -1,6 +1,8 @@
 import type { Layer, Scene } from '@cardboard/scene/types';
 import {
   EMPTY_IMAGE_COLOR,
+  FIELD_TAG_COLOR,
+  FIELD_TAG_TEXT_COLOR,
   GUIDE_COLOR,
   HANDLE_SIZE_PX,
   HOVER_COLOR,
@@ -27,6 +29,23 @@ export function drawOverlay(ctx: CanvasRenderingContext2D, input: OverlayInput):
   ctx.strokeStyle = EMPTY_IMAGE_COLOR;
   for (const layer of emptyImages) ctx.strokeRect(layer.x, layer.y, layer.width, layer.height);
   ctx.setLineDash([]);
+
+  ctx.font = `600 ${11 * unit}px ui-monospace, monospace`;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  for (const layer of scene.layers) {
+    if (layer.type === 'rect' || !layer.field || !layer.visible) continue;
+    const label = `?${layer.field.key}`;
+    const width = ctx.measureText(label).width + 8 * unit;
+    const height = 16 * unit;
+    const top = Math.max(0, layer.y - height - 2 * unit);
+    ctx.fillStyle = FIELD_TAG_COLOR;
+    ctx.beginPath();
+    ctx.roundRect(layer.x, top, width, height, 3 * unit);
+    ctx.fill();
+    ctx.fillStyle = FIELD_TAG_TEXT_COLOR;
+    ctx.fillText(label, layer.x + 4 * unit, top + height / 2);
+  }
 
   if (hovered && hovered.id !== selected?.id) {
     ctx.strokeStyle = HOVER_COLOR;
