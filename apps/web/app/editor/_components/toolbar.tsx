@@ -1,8 +1,11 @@
 'use client';
 
+import { ImageIcon, Redo2, Square, Type, Undo2 } from 'lucide-react';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 import { SignInButton } from '@/app/components/auth-buttons';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
 import { useEditorStore } from '@/hooks/use-editor-store';
 
 interface ToolbarProps {
@@ -25,65 +28,50 @@ export function Toolbar({ signedIn, onSave, saving }: ToolbarProps) {
   );
 
   return (
-    <header className="flex flex-wrap items-center gap-2 border-b border-neutral-800 px-4 py-2">
-      <Link href="/" className="mr-2 text-sm font-semibold text-neutral-100">
+    <header className="flex flex-wrap items-center gap-2 border-b px-4 py-2">
+      <Link href="/" className="mr-2 text-sm font-semibold">
         Cardboard
       </Link>
-      <input
+      <Input
         aria-label="Card name"
         value={name}
         onChange={(event) => setName(event.target.value)}
-        className="w-48 rounded border border-transparent bg-transparent px-2 py-1 text-sm text-neutral-200 hover:border-neutral-700 focus:border-sky-500 focus:outline-none"
+        className="h-8 w-48 border-transparent bg-transparent shadow-none hover:border-input dark:bg-transparent"
       />
-      <div className="mx-2 h-5 w-px bg-neutral-800" />
-      <ToolButton onClick={() => addLayer('text')}>Text</ToolButton>
-      <ToolButton onClick={() => addLayer('rect')}>Rectangle</ToolButton>
-      <ToolButton onClick={() => addLayer('image')}>Image</ToolButton>
-      <div className="mx-2 h-5 w-px bg-neutral-800" />
-      <ToolButton onClick={undo} disabled={!canUndo}>
+      <Separator orientation="vertical" className="mx-1 h-5!" />
+      <Button variant="ghost" size="sm" onClick={() => addLayer('text')}>
+        <Type />
+        Text
+      </Button>
+      <Button variant="ghost" size="sm" onClick={() => addLayer('rect')}>
+        <Square />
+        Rectangle
+      </Button>
+      <Button variant="ghost" size="sm" onClick={() => addLayer('image')}>
+        <ImageIcon />
+        Image
+      </Button>
+      <Separator orientation="vertical" className="mx-1 h-5!" />
+      <Button variant="ghost" size="sm" onClick={undo} disabled={!canUndo}>
+        <Undo2 />
         Undo
-      </ToolButton>
-      <ToolButton onClick={redo} disabled={!canRedo}>
+      </Button>
+      <Button variant="ghost" size="sm" onClick={redo} disabled={!canRedo}>
+        <Redo2 />
         Redo
-      </ToolButton>
+      </Button>
       <div className="ml-auto flex items-center gap-3">
-        <span role="status" className="text-xs text-neutral-500">
+        <span role="status" className="text-xs text-muted-foreground">
           {saving ? 'Saving…' : unsaved ? 'Unsaved changes' : 'Saved'}
         </span>
         {signedIn ? (
-          <button
-            type="button"
-            onClick={onSave}
-            disabled={saving}
-            className="rounded bg-sky-600 px-3 py-1 text-sm font-medium text-white hover:bg-sky-500 disabled:opacity-50"
-          >
+          <Button size="sm" onClick={onSave} disabled={saving}>
             Save
-          </button>
+          </Button>
         ) : (
           <SignInButton callbackURL="/editor" />
         )}
       </div>
     </header>
-  );
-}
-
-function ToolButton({
-  onClick,
-  disabled,
-  children,
-}: {
-  onClick: () => void;
-  disabled?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded px-2 py-1 text-sm text-neutral-300 hover:bg-neutral-800 hover:text-neutral-100 disabled:opacity-40"
-    >
-      {children}
-    </button>
   );
 }

@@ -54,7 +54,7 @@ export function PropertiesPanel() {
   if (!layer) {
     return (
       <section aria-label="Properties" className="flex flex-col gap-3">
-        <h2 className="text-sm font-semibold text-neutral-200">Card</h2>
+        <h2 className="text-sm font-semibold">Card</h2>
         <FillField
           label="Background"
           fill={background}
@@ -69,7 +69,7 @@ export function PropertiesPanel() {
 
   return (
     <section aria-label="Properties" className="flex flex-col gap-3">
-      <h2 className="text-sm font-semibold text-neutral-200">Layer</h2>
+      <h2 className="text-sm font-semibold">Layer</h2>
       <TextField
         label="Name"
         value={layer.name ?? ''}

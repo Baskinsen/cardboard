@@ -2,6 +2,8 @@
 
 import { HEX_COLOR_PATTERN } from '@cardboard/scene/constants';
 import { useId, useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { toPickerColor } from '@/lib/editor/color.util';
 
 interface ColorFieldProps {
@@ -20,23 +22,24 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
   };
 
   return (
-    <div className="flex flex-col gap-1 text-xs text-neutral-400">
-      <label htmlFor={id}>{label}</label>
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id} className="text-xs text-muted-foreground">
+        {label}
+      </Label>
       <div className="flex gap-2">
         <input
           type="color"
           aria-label={`${label} picker`}
           value={toPickerColor(value)}
           onChange={(event) => onChange(event.target.value)}
-          className="h-7 w-9 cursor-pointer rounded border border-neutral-700 bg-neutral-900"
+          className="h-8 w-9 shrink-0 cursor-pointer rounded-md border border-input bg-transparent p-0.5"
         />
-        <input
+        <Input
           id={id}
-          type="text"
           value={draft ?? value}
           onChange={(event) => handleText(event.target.value)}
           onBlur={() => setDraft(null)}
-          className="w-full rounded border border-neutral-700 bg-neutral-900 px-2 py-1 font-mono text-sm text-neutral-100 focus:border-sky-500 focus:outline-none"
+          className="h-8"
         />
       </div>
     </div>

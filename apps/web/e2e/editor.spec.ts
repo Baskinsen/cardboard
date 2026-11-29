@@ -89,11 +89,12 @@ test('makes a layer change per card and previews a value', async ({ page }) => {
 
   const footer = await canvasPoint(page, 300, 525);
   await page.mouse.click(footer.x, footer.y);
-  await page.getByRole('checkbox', { name: 'Changes per card' }).check();
+  await page.getByRole('switch', { name: 'Changes per card' }).click();
   await expect(page.getByLabel('Field name')).toHaveValue('footer');
   await expect(fields.getByLabel('Footer', { exact: true })).toBeVisible();
 
   await fields.getByLabel('Title', { exact: true }).fill('Hello from Cardboard');
-  await fields.getByLabel('Preview').check();
-  await expect(fields.getByLabel('Preview')).toBeChecked();
+  const preview = fields.getByRole('switch', { name: 'Preview' });
+  await preview.click();
+  await expect(preview).toBeChecked();
 });

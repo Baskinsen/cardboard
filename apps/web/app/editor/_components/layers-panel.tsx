@@ -1,8 +1,14 @@
 'use client';
 
+import { ArrowDown, ArrowUp, Eye, EyeOff, ImageIcon, Square, Trash2, Type } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useEditorStore } from '@/hooks/use-editor-store';
 import { layerLabel } from '@/lib/editor/layer-factory.util';
+import { cn } from '@/lib/utils';
+
+const LAYER_ICONS = { text: Type, rect: Square, image: ImageIcon } as const;
 
 export function LayersPanel() {
   const layers = useEditorStore((state) => state.scene.layers);
@@ -15,57 +21,64 @@ export function LayersPanel() {
 
   return (
     <section aria-label="Layers" className="flex flex-col gap-2">
-      <h2 className="text-sm font-semibold text-neutral-200">Layers</h2>
-      {topFirst.length === 0 && <p className="text-xs text-neutral-500">No layers yet.</p>}
-      <ul className="flex flex-col gap-1">
+      <h2 className="text-sm font-semibold">Layers</h2>
+      {topFirst.length === 0 && <p className="text-xs text-muted-foreground">No layers yet.</p>}
+      <ul className="flex flex-col gap-0.5">
         {topFirst.map((layer, index) => {
           const label = layerLabel(layer);
           const selected = layer.id === selectedId;
+          const Icon = LAYER_ICONS[layer.type];
           return (
             <li
               key={layer.id}
-              className={`group flex items-center gap-1 rounded px-1 ${selected ? 'bg-sky-900/50' : 'hover:bg-neutral-800'}`}
+              className={cn(
+                'group flex items-center gap-0.5 rounded-md pl-1',
+                selected ? 'bg-accent' : 'hover:bg-accent/50',
+              )}
             >
               <button
                 type="button"
                 aria-pressed={selected}
                 onClick={() => select(layer.id)}
-                className={`min-w-0 flex-1 truncate py-1 text-left text-sm ${layer.visible ? 'text-neutral-200' : 'text-neutral-500 line-through'}`}
+                className={cn(
+                  'flex min-w-0 flex-1 items-center gap-2 py-1.5 text-left text-sm',
+                  !layer.visible && 'text-muted-foreground line-through',
+                )}
               >
-                <span className="mr-2 text-xs uppercase text-neutral-500">{layer.type}</span>
-                {label}
+                <Icon className="size-3.5 shrink-0 text-muted-foreground" />
+                <span className="truncate">{label}</span>
                 {layer.type !== 'rect' && layer.field && (
                   <span
                     role="img"
                     title="Changes per card"
                     aria-label="Changes per card"
-                    className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-sky-400 align-middle"
+                    className="size-1.5 shrink-0 rounded-full bg-sky-400"
                   />
                 )}
               </button>
-              <IconButton
+              <LayerAction
                 label={`${layer.visible ? 'Hide' : 'Show'} ${label}`}
                 onClick={() => updateLayer({ ...layer, visible: !layer.visible })}
               >
-                {layer.visible ? '◉' : '○'}
-              </IconButton>
-              <IconButton
+                {layer.visible ? <Eye /> : <EyeOff />}
+              </LayerAction>
+              <LayerAction
                 label={`Move ${label} up`}
                 disabled={index === 0}
                 onClick={() => moveLayer(layer.id, 'up')}
               >
-                ↑
-              </IconButton>
-              <IconButton
+                <ArrowUp />
+              </LayerAction>
+              <LayerAction
                 label={`Move ${label} down`}
                 disabled={index === topFirst.length - 1}
                 onClick={() => moveLayer(layer.id, 'down')}
               >
-                ↓
-              </IconButton>
-              <IconButton label={`Delete ${label}`} onClick={() => removeLayer(layer.id)}>
-                ×
-              </IconButton>
+                <ArrowDown />
+              </LayerAction>
+              <LayerAction label={`Delete ${label}`} onClick={() => removeLayer(layer.id)}>
+                <Trash2 />
+              </LayerAction>
             </li>
           );
         })}
@@ -74,7 +87,7 @@ export function LayersPanel() {
   );
 }
 
-function IconButton({
+function LayerAction({
   label,
   onClick,
   disabled,
@@ -86,15 +99,20 @@ function IconButton({
   children: ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      disabled={disabled}
-      onClick={onClick}
-      className="rounded px-1.5 py-0.5 text-xs text-neutral-400 hover:bg-neutral-700 hover:text-neutral-100 disabled:opacity-30"
-    >
-      {children}
-    </button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          aria-label={label}
+          disabled={disabled}
+          onClick={onClick}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          {children}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   );
 }

@@ -1,6 +1,14 @@
 'use client';
 
 import { useId } from 'react';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 interface SelectFieldProps<T extends string | number> {
   readonly label: string;
@@ -17,25 +25,28 @@ export function SelectField<T extends string | number>({
 }: SelectFieldProps<T>) {
   const id = useId();
   return (
-    <label htmlFor={id} className="flex flex-col gap-1 text-xs text-neutral-400">
-      {label}
-      <select
-        id={id}
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id} className="text-xs text-muted-foreground">
+        {label}
+      </Label>
+      <Select
         value={String(value)}
-        onChange={(event) => {
-          const option = options.find(
-            (candidate) => String(candidate.value) === event.target.value,
-          );
+        onValueChange={(next) => {
+          const option = options.find((candidate) => String(candidate.value) === next);
           if (option) onChange(option.value);
         }}
-        className="w-full rounded border border-neutral-700 bg-neutral-900 px-2 py-1 text-sm text-neutral-100 focus:border-sky-500 focus:outline-none"
       >
-        {options.map((option) => (
-          <option key={String(option.value)} value={String(option.value)}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </label>
+        <SelectTrigger id={id} size="sm" className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((option) => (
+            <SelectItem key={String(option.value)} value={String(option.value)}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
   );
 }

@@ -1,6 +1,8 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 interface NumberFieldProps {
   readonly label: string;
@@ -19,14 +21,15 @@ export function NumberField({ label, value, onChange, min, max, step = 1 }: Numb
     setDraft(text);
     const parsed = Number(text);
     if (text.trim() === '' || !Number.isFinite(parsed)) return;
-    const clamped = Math.min(max ?? Infinity, Math.max(min ?? -Infinity, parsed));
-    onChange(clamped);
+    onChange(Math.min(max ?? Infinity, Math.max(min ?? -Infinity, parsed)));
   };
 
   return (
-    <label htmlFor={id} className="flex flex-col gap-1 text-xs text-neutral-400">
-      {label}
-      <input
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id} className="text-xs text-muted-foreground">
+        {label}
+      </Label>
+      <Input
         id={id}
         type="number"
         inputMode="decimal"
@@ -36,8 +39,8 @@ export function NumberField({ label, value, onChange, min, max, step = 1 }: Numb
         step={step}
         onChange={(event) => handleChange(event.target.value)}
         onBlur={() => setDraft(null)}
-        className="w-full rounded border border-neutral-700 bg-neutral-900 px-2 py-1 text-sm text-neutral-100 focus:border-sky-500 focus:outline-none"
+        className="h-8"
       />
-    </label>
+    </div>
   );
 }

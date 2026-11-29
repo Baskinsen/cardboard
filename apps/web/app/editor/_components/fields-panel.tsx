@@ -1,6 +1,8 @@
 'use client';
 
 import { listFields } from '@cardboard/scene/fields';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { useEditorStore } from '@/hooks/use-editor-store';
 import { layerLabel } from '@/lib/editor/layer-factory.util';
 import { findLayer } from '@/lib/editor/scene-edit.util';
@@ -17,26 +19,29 @@ export function FieldsPanel() {
   return (
     <section aria-label="Card fields" className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-neutral-200">Card fields</h2>
+        <h2 className="text-sm font-semibold">Card fields</h2>
         {fields.length > 0 && (
-          <label className="flex items-center gap-2 text-xs text-neutral-300">
-            <input
-              type="checkbox"
+          <div className="flex items-center gap-2">
+            <Label htmlFor="card-fields-preview" className="text-xs">
+              Preview
+            </Label>
+            <Switch
+              id="card-fields-preview"
+              size="sm"
               checked={previewing}
-              onChange={(event) => setPreviewing(event.target.checked)}
+              onCheckedChange={setPreviewing}
             />
-            Preview
-          </label>
+          </div>
         )}
       </div>
       {fields.length === 0 ? (
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-muted-foreground">
           Nothing changes per card yet. Select a text or image layer and turn on{' '}
-          <span className="text-neutral-300">Changes per card</span>.
+          <span className="text-foreground">Changes per card</span>.
         </p>
       ) : (
         <>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-muted-foreground">
             Try out content for one card. Leave a field empty to keep what&apos;s on the canvas.
           </p>
           {fields.map((field) => {

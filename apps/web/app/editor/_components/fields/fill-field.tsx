@@ -1,6 +1,8 @@
 'use client';
 
 import type { Fill } from '@cardboard/scene/types';
+import { Plus, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { gradientFromColor, solidFromFill } from '@/lib/editor/color.util';
 import { ColorField } from './color-field';
 import { NumberField } from './number-field';
@@ -20,7 +22,7 @@ const FILL_TYPES = [
 export function FillField({ label, fill, onChange }: FillFieldProps) {
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1 text-xs font-medium text-neutral-300">{label}</legend>
+      <legend className="mb-1 text-sm font-medium">{label}</legend>
       <SelectField
         label="Type"
         value={fill.type}
@@ -68,31 +70,35 @@ export function FillField({ label, fill, onChange }: FillFieldProps) {
                   })
                 }
               />
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-sm"
                 aria-label={`Remove stop ${index + 1}`}
                 disabled={fill.stops.length <= 2}
                 onClick={() =>
                   onChange({ ...fill, stops: fill.stops.filter((_, i) => i !== index) })
                 }
-                className="mb-1 rounded px-2 py-1 text-neutral-400 hover:bg-neutral-800 disabled:opacity-30"
               >
-                ×
-              </button>
+                <X />
+              </Button>
             </div>
           ))}
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             onClick={() =>
               onChange({
                 ...fill,
                 stops: [...fill.stops, { offset: 1, color: fill.stops.at(-1)?.color ?? '#ffffff' }],
               })
             }
-            className="self-start rounded px-2 py-1 text-xs text-sky-400 hover:bg-neutral-800"
+            className="self-start"
           >
+            <Plus />
             Add stop
-          </button>
+          </Button>
         </>
       )}
     </fieldset>
