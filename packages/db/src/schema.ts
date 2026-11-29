@@ -96,6 +96,14 @@ export const uploads = pgTable(
   (t) => [index('uploads_user_id_idx').on(t.userId)],
 );
 
+export const signingKeys = pgTable('signing_keys', {
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  version: integer('version').notNull().default(1),
+  rotatedAt: timestamp('rotated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
 export type User = typeof users.$inferSelect;
 export type Template = typeof templates.$inferSelect;
 export type NewTemplate = typeof templates.$inferInsert;

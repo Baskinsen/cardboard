@@ -1,6 +1,6 @@
 'use client';
 
-import { ImageIcon, Link2, Redo2, Square, Type, Undo2 } from 'lucide-react';
+import { ImageIcon, Redo2, Square, Type, Undo2 } from 'lucide-react';
 import { useRef } from 'react';
 import Link from 'next/link';
 import { SignInButton } from '@/app/components/auth-buttons';
@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useEditorStore } from '@/hooks/use-editor-store';
+import { ShareDialog } from './share-dialog';
 
 interface ToolbarProps {
   readonly signedIn: boolean;
@@ -16,19 +17,9 @@ interface ToolbarProps {
   readonly saving: boolean;
   readonly onPickImage: (file: File) => void;
   readonly uploading: boolean;
-  readonly onCopyLink: () => void;
-  readonly copying: boolean;
 }
 
-export function Toolbar({
-  signedIn,
-  onSave,
-  saving,
-  onPickImage,
-  uploading,
-  onCopyLink,
-  copying,
-}: ToolbarProps) {
+export function Toolbar({ signedIn, onSave, saving, onPickImage, uploading }: ToolbarProps) {
   const fileInput = useRef<HTMLInputElement>(null);
   const name = useEditorStore((state) => state.name);
   const setName = useEditorStore((state) => state.setName);
@@ -44,7 +35,7 @@ export function Toolbar({
 
   return (
     <header className="flex flex-wrap items-center gap-2 border-b px-4 py-2">
-      <Link href="/" className="mr-2 text-sm font-semibold">
+      <Link href="/dashboard" className="mr-2 text-sm font-semibold">
         Cardboard
       </Link>
       <Input
@@ -100,19 +91,11 @@ export function Toolbar({
           <Tooltip>
             <TooltipTrigger asChild>
               <span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={onCopyLink}
-                  disabled={copying || unsaved}
-                >
-                  <Link2 />
-                  Copy image link
-                </Button>
+                <ShareDialog disabled={unsaved} />
               </span>
             </TooltipTrigger>
             <TooltipContent>
-              {unsaved ? 'Save to get a link' : 'Copy a link that renders this card as an image'}
+              {unsaved ? 'Save to share' : 'Get a link and website code'}
             </TooltipContent>
           </Tooltip>
         )}

@@ -7,4 +7,7 @@ export interface RenderedCard {
   readonly cache: CacheStatus;
 }
 
-export type CardQuery = FieldValues;
+export interface CardQuery {
+  readonly fields: FieldValues;
+  readonly signature: string | null;
+}

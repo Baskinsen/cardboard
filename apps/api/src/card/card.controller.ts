@@ -13,13 +13,12 @@ import {
   CARD_CACHE_CONTROL,
   CARD_CACHE_STATUS_HEADER,
 } from '../common/constants/card.constants.js';
-import { CardSignatureGuard } from '../common/guards/card-signature.guard.js';
 import { CardQueryPipe } from '../common/pipes/card-query.pipe.js';
 import type { CardQuery } from '../types/card.types.js';
 import { CardService } from './card.service.js';
 
 @Controller('api/card')
-@UseGuards(ThrottlerGuard, CardSignatureGuard)
+@UseGuards(ThrottlerGuard)
 export class CardController {
   constructor(private readonly card: CardService) {}
 

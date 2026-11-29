@@ -15,6 +15,13 @@
       "when": 1795979332395,
       "tag": "0001_template_version",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795984778126,
+      "tag": "0002_signing_keys",
+      "breakpoints": true
     }
   ]
 }

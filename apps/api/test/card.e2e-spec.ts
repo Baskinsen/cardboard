@@ -1,9 +1,10 @@
 import './support/load-env.js';
 import { randomUUID } from 'node:crypto';
 import { createDb } from '@cardboard/db/client';
-import { templates, users } from '@cardboard/db/schema';
+import { signingKeys, templates, users } from '@cardboard/db/schema';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { deriveSigningKey } from '@cardboard/keys/derive';
 import { buildCardUrl } from 'cardboard-url';
 import { eq } from 'drizzle-orm';
 import request from 'supertest';
@@ -12,8 +13,12 @@ import { AppModule } from '../src/app.module.js';
 import { StorageService } from '../src/storage/storage.service.js';
 import { InMemoryStorage } from './support/in-memory-storage.js';
 
-const secret = process.env['RENDER_SIGNING_SECRET'] ?? '';
 const userId = `e2e-${randomUUID()}`;
+const secret = deriveSigningKey(
+  process.env['RENDER_SIGNING_SECRET'] ?? '',
+  userId,
+  1,
+);
 const templateId = randomUUID();
 
 const scene = {
@@ -94,6 +99,29 @@ describe('GET /api/card/:templateId', () => {
 
     const second = await request(app.getHttpServer()).get(path).expect(200);
     expect(second.headers['x-cache']).toBe('MEMORY');
+  });
+
+  it('refuses a URL signed with the server master secret instead of the user key', async () => {
+    const url = new URL(
+      buildCardUrl({
+        baseUrl: 'http://test',
+        templateId,
+        secret: process.env['RENDER_SIGNING_SECRET'] ?? '',
+        fields: { title: 'Hi' },
+      }),
+    );
+    await request(app.getHttpServer())
+      .get(`${url.pathname}${url.search}`)
+      .expect(403);
+  });
+
+  it('stops accepting old links once the user regenerates their key', async () => {
+    const path = signedPath({ title: 'Before rotation' });
+    await request(app.getHttpServer()).get(path).expect(200);
+
+    await db.insert(signingKeys).values({ userId, version: 2 });
+    await request(app.getHttpServer()).get(path).expect(403);
+    await db.delete(signingKeys).where(eq(signingKeys.userId, userId));
   });
 
   it('refuses unsigned, tampered and unsigned-extra URLs with 403', async () => {

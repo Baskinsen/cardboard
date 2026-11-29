@@ -1,0 +1,70 @@
+{
+  "id": "quote",
+  "name": "Quote",
+  "description": "A pull quote with its author",
+  "scene": {
+    "version": 2,
+    "background": {
+      "type": "linear-gradient",
+      "angle": 135,
+      "stops": [
+        { "offset": 0, "color": "#1c1917" },
+        { "offset": 1, "color": "#44403c" }
+      ]
+    },
+    "layers": [
+      {
+        "id": "mark",
+        "name": "Quote mark",
+        "type": "text",
+        "x": 72,
+        "y": 40,
+        "width": 200,
+        "height": 180,
+        "text": "“",
+        "fontFamily": "Playfair Display",
+        "fontWeight": 700,
+        "fontSize": 200,
+        "minFontSize": 120,
+        "maxLines": 1,
+        "lineHeight": 1,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "quote",
+        "name": "Quote",
+        "type": "text",
+        "x": 80,
+        "y": 190,
+        "width": 1040,
+        "height": 280,
+        "text": "Design your social cards once, then render any of them from a URL.",
+        "field": { "key": "quote" },
+        "fontFamily": "Playfair Display",
+        "fontWeight": 400,
+        "fontSize": 56,
+        "minFontSize": 32,
+        "maxLines": 4,
+        "lineHeight": 1.25,
+        "color": "#fafaf9"
+      },
+      {
+        "id": "author",
+        "name": "Author",
+        "type": "text",
+        "x": 80,
+        "y": 500,
+        "width": 1040,
+        "height": 50,
+        "text": "Ada Lovelace",
+        "field": { "key": "author" },
+        "fontFamily": "Inter",
+        "fontWeight": 700,
+        "fontSize": 30,
+        "minFontSize": 20,
+        "maxLines": 1,
+        "color": "#f59e0b"
+      }
+    ]
+  }
+}

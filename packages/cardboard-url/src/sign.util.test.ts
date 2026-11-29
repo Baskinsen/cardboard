@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildCardUrl, cardSignature, verifyCardSignature } from './sign.util.ts';
+import {
+  buildCardUrl,
+  cardSignature,
+  MissingSigningKeyError,
+  verifyCardSignature,
+} from './sign.util.ts';
 
 const secret = 'test-secret-that-is-long-enough-for-hmac';
 
@@ -50,5 +55,14 @@ describe('buildCardUrl', () => {
       buildCardUrl({ baseUrl: 'https://api.example.com', templateId: 'abc', secret }),
     );
     expect(url.search).toMatch(/^\?s=[\w-]+$/);
+  });
+
+  it('explains a missing signing key instead of signing with an empty one', () => {
+    expect(() =>
+      buildCardUrl({ baseUrl: 'https://api.example.com', templateId: 'abc', secret: undefined }),
+    ).toThrow(MissingSigningKeyError);
+    expect(() =>
+      buildCardUrl({ baseUrl: 'https://api.example.com', templateId: 'abc', secret: '' }),
+    ).toThrow(/CARDBOARD_SIGNING_KEY/);
   });
 });

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useEffectEvent, useState } from 'react';
-import { useCopyCardLink } from '@/hooks/use-copy-card-link';
 import { useEditorStoreApi } from '@/hooks/use-editor-store';
 import { useEditorShortcuts } from '@/hooks/use-editor-shortcuts';
 import { useImageUpload } from '@/hooks/use-image-upload';
@@ -36,7 +35,6 @@ function EditorShell({ signedIn }: { signedIn: boolean }) {
   const store = useEditorStoreApi();
   const { save, saving, error } = useSaveTemplate();
   const { upload, uploading } = useImageUpload();
-  const { copy, copying } = useCopyCardLink();
   const handleSave = () => {
     if (signedIn) save();
   };
@@ -69,8 +67,6 @@ function EditorShell({ signedIn }: { signedIn: boolean }) {
         saving={saving}
         onPickImage={(file) => void addImageFile(file)}
         uploading={uploading}
-        onCopyLink={copy}
-        copying={copying}
       />
       {error && (
         <p

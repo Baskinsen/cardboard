@@ -14,6 +14,14 @@ export interface TemplateSummary {
   readonly id: string;
   readonly name: string;
   readonly updatedAt: Date;
+  readonly scene: unknown;
+}
+
+export interface TemplateCardData {
+  readonly id: string;
+  readonly name: string;
+  readonly updatedAt: Date;
+  readonly scene: Scene | null;
 }
 
 export interface TemplateValues {

@@ -1,0 +1,111 @@
+{
+  "id": "blog-post",
+  "name": "Blog post",
+  "description": "Post title, author and date on a framed card",
+  "scene": {
+    "version": 2,
+    "background": {
+      "type": "linear-gradient",
+      "angle": 135,
+      "stops": [
+        { "offset": 0, "color": "#4f46e5" },
+        { "offset": 1, "color": "#9333ea" }
+      ]
+    },
+    "layers": [
+      {
+        "id": "frame",
+        "name": "Frame",
+        "type": "rect",
+        "x": 48,
+        "y": 48,
+        "width": 1104,
+        "height": 534,
+        "fill": { "type": "solid", "color": "#ffffff" },
+        "cornerRadius": 32
+      },
+      {
+        "id": "title",
+        "name": "Title",
+        "type": "text",
+        "x": 112,
+        "y": 112,
+        "width": 976,
+        "height": 270,
+        "text": "How we cut our build times in half",
+        "field": { "key": "title" },
+        "fontFamily": "Space Grotesk",
+        "fontWeight": 700,
+        "fontSize": 68,
+        "minFontSize": 36,
+        "maxLines": 3,
+        "color": "#111827"
+      },
+      {
+        "id": "avatar-ring",
+        "name": "Avatar background",
+        "type": "rect",
+        "x": 112,
+        "y": 444,
+        "width": 76,
+        "height": 76,
+        "fill": {
+          "type": "linear-gradient",
+          "angle": 135,
+          "stops": [
+            { "offset": 0, "color": "#4f46e5" },
+            { "offset": 1, "color": "#9333ea" }
+          ]
+        },
+        "cornerRadius": 38
+      },
+      {
+        "id": "avatar",
+        "name": "Avatar",
+        "type": "image",
+        "x": 114,
+        "y": 446,
+        "width": 72,
+        "height": 72,
+        "src": "",
+        "field": { "key": "avatar" },
+        "fit": "cover",
+        "cornerRadius": 36
+      },
+      {
+        "id": "author",
+        "name": "Author",
+        "type": "text",
+        "x": 208,
+        "y": 444,
+        "width": 600,
+        "height": 38,
+        "text": "Jane Doe",
+        "field": { "key": "author" },
+        "fontFamily": "Inter",
+        "fontWeight": 700,
+        "fontSize": 28,
+        "minFontSize": 20,
+        "maxLines": 1,
+        "color": "#111827"
+      },
+      {
+        "id": "date",
+        "name": "Date",
+        "type": "text",
+        "x": 208,
+        "y": 484,
+        "width": 600,
+        "height": 36,
+        "text": "12 March 2026",
+        "field": { "key": "date" },
+        "fontFamily": "Inter",
+        "fontWeight": 400,
+        "fontSize": 24,
+        "minFontSize": 18,
+        "maxLines": 1,
+        "color": "#6b7280"
+      }
+    ]
+  }
+}

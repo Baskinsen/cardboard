@@ -1,0 +1,112 @@
+{
+  "id": "product-launch",
+  "name": "Product launch",
+  "description": "Product name, tagline and a screenshot",
+  "scene": {
+    "version": 2,
+    "background": {
+      "type": "linear-gradient",
+      "angle": 180,
+      "stops": [
+        { "offset": 0, "color": "#030712" },
+        { "offset": 1, "color": "#111827" }
+      ]
+    },
+    "layers": [
+      {
+        "id": "badge",
+        "name": "Badge",
+        "type": "rect",
+        "x": 80,
+        "y": 96,
+        "width": 220,
+        "height": 48,
+        "fill": { "type": "solid", "color": "#22c55e" },
+        "cornerRadius": 24
+      },
+      {
+        "id": "badge-text",
+        "name": "Badge text",
+        "type": "text",
+        "x": 80,
+        "y": 96,
+        "width": 220,
+        "height": 48,
+        "text": "Now available",
+        "fontFamily": "Inter",
+        "fontWeight": 700,
+        "fontSize": 22,
+        "minFontSize": 16,
+        "maxLines": 1,
+        "color": "#052e16",
+        "align": "center",
+        "verticalAlign": "middle"
+      },
+      {
+        "id": "product",
+        "name": "Product",
+        "type": "text",
+        "x": 80,
+        "y": 176,
+        "width": 640,
+        "height": 110,
+        "text": "Cardboard 1.0",
+        "field": { "key": "product" },
+        "fontFamily": "Space Grotesk",
+        "fontWeight": 700,
+        "fontSize": 84,
+        "minFontSize": 44,
+        "maxLines": 1,
+        "color": "#f9fafb"
+      },
+      {
+        "id": "tagline",
+        "name": "Tagline",
+        "type": "text",
+        "x": 80,
+        "y": 306,
+        "width": 620,
+        "height": 180,
+        "text": "Social cards for every page, rendered from a URL.",
+        "field": { "key": "tagline" },
+        "fontFamily": "Inter",
+        "fontWeight": 400,
+        "fontSize": 36,
+        "minFontSize": 24,
+        "maxLines": 4,
+        "color": "#9ca3af"
+      },
+      {
+        "id": "shot-backdrop",
+        "name": "Screenshot backdrop",
+        "type": "rect",
+        "x": 760,
+        "y": 96,
+        "width": 360,
+        "height": 438,
+        "fill": {
+          "type": "linear-gradient",
+          "angle": 135,
+          "stops": [
+            { "offset": 0, "color": "#22c55e" },
+            { "offset": 1, "color": "#0ea5e9" }
+          ]
+        },
+        "cornerRadius": 24
+      },
+      {
+        "id": "shot",
+        "name": "Screenshot",
+        "type": "image",
+        "x": 760,
+        "y": 96,
+        "width": 360,
+        "height": 438,
+        "src": "",
+        "field": { "key": "image" },
+        "fit": "cover",
+        "cornerRadius": 24
+      }
+    ]
+  }
+}

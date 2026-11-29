@@ -35,6 +35,9 @@ importers:
       '@cardboard/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
+      '@cardboard/keys':
+        specifier: workspace:*
+        version: link:../../packages/keys
       '@cardboard/scene':
         specifier: workspace:*
         version: link:../../packages/scene
@@ -141,6 +144,9 @@ importers:
       '@cardboard/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts
+      '@cardboard/keys':
+        specifier: workspace:*
+        version: link:../../packages/keys
       '@cardboard/scene':
         specifier: workspace:*
         version: link:../../packages/scene
@@ -240,6 +246,8 @@ importers:
         version: 0.31.11
 
   packages/fonts: {}
+
+  packages/keys: {}
 
   packages/scene:
     dependencies:
