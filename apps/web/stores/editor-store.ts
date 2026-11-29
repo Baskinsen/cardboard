@@ -2,7 +2,7 @@ import type { Scene } from '@cardboard/scene/types';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import { HISTORY_LIMIT } from '@/constants/editor.constants';
 import { EMPTY_HISTORY, recordHistory, redoHistory, undoHistory } from '@/lib/editor/history.util';
-import { createLayer } from '@/lib/editor/layer-factory.util';
+import { createLayer, createUploadedImageLayer } from '@/lib/editor/layer-factory.util';
 import {
   addLayer,
   findLayer,
@@ -56,6 +56,11 @@ export function createEditorStore(init: EditorInit, newId: () => string): Editor
         const layer = createLayer(type, get().scene, newId());
         commit(addLayer(get().scene, layer));
         set({ selectedId: layer.id, editingId: layer.type === 'text' ? layer.id : null });
+      },
+      addUploadedImage: (image, center) => {
+        const layer = createUploadedImageLayer(image, get().scene, newId(), center);
+        commit(addLayer(get().scene, layer));
+        set({ selectedId: layer.id, editingId: null });
       },
       removeLayer: (id) => {
         commit(removeLayer(get().scene, id));

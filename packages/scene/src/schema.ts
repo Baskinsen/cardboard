@@ -5,6 +5,7 @@ import {
   CARD_WIDTH,
   FIELD_KEY_PATTERN,
   HEX_COLOR_PATTERN,
+  RESERVED_FIELD_KEYS,
   SCENE_VERSION,
 } from './constants.ts';
 
@@ -25,7 +26,10 @@ export const linearGradientFillSchema = z.object({
 export const fillSchema = z.discriminatedUnion('type', [solidFillSchema, linearGradientFillSchema]);
 
 export const layerFieldSchema = z.object({
-  key: z.string().regex(FIELD_KEY_PATTERN, 'Use 1–40 lowercase letters, digits or underscores'),
+  key: z
+    .string()
+    .regex(FIELD_KEY_PATTERN, 'Use 1–40 lowercase letters, digits or underscores')
+    .refine((key) => !RESERVED_FIELD_KEYS.includes(key), 'This field name is reserved'),
 });
 
 const layerBase = {

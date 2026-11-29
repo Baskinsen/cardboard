@@ -75,6 +75,7 @@ export const templates = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
     scene: jsonb('scene').notNull(),
+    version: integer('version').notNull().default(1),
     ...timestamps,
   },
   (t) => [index('templates_user_id_idx').on(t.userId)],

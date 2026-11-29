@@ -2,6 +2,7 @@ import { drawScene } from '@cardboard/scene/draw';
 import { layerImageSource, resolveImageSources } from '@cardboard/scene/fields';
 import type { EditorState } from '@/types/editor-store.types';
 import type { ImageCache } from '@/lib/editor/image-cache';
+import { browserImageUrl } from '@/lib/editor/image-source.util';
 import { drawOverlay } from '@/lib/editor/overlay.util';
 import { sampleFieldValues } from '@/lib/editor/field-values.util';
 import { findLayer } from '@/lib/editor/scene-edit.util';
@@ -23,7 +24,7 @@ export function renderFrame(
   ctx.clearRect(0, 0, scene.width, scene.height);
 
   const values = state.previewing ? sampleFieldValues(state.sampleValues) : {};
-  const loaded = images.resolve(resolveImageSources(scene, values));
+  const loaded = images.resolve(resolveImageSources(scene, values), browserImageUrl);
   const drawn = state.editingId
     ? {
         ...scene,

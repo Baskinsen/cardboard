@@ -7,6 +7,12 @@ const serverEnvSchema = z.object({
   BETTER_AUTH_URL: z.url(),
   GITHUB_CLIENT_ID: z.string().min(1),
   GITHUB_CLIENT_SECRET: z.string().min(1),
+  RENDER_SIGNING_SECRET: z.string().min(32),
+  NEXT_PUBLIC_API_URL: z.url(),
+  R2_ACCOUNT_ID: z.string().min(1),
+  R2_ACCESS_KEY_ID: z.string().min(1),
+  R2_SECRET_ACCESS_KEY: z.string().min(1),
+  R2_UPLOADS_BUCKET: z.string().min(1),
 });
 
 const parsed = serverEnvSchema.safeParse(process.env);

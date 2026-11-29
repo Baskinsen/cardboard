@@ -11,16 +11,19 @@ export class ImageCache {
     this.#onChange = onChange;
   }
 
-  resolve(sources: readonly string[]): Map<string, HTMLImageElement> {
+  resolve(
+    sources: readonly string[],
+    toUrl: (source: string) => string,
+  ): Map<string, HTMLImageElement> {
     const images = new Map<string, HTMLImageElement>();
     for (const src of sources) {
-      const entry = this.#entries.get(src) ?? this.#load(src);
+      const entry = this.#entries.get(src) ?? this.#load(src, toUrl(src));
       if (entry.status === 'loaded') images.set(src, entry.image);
     }
     return images;
   }
 
-  #load(src: string): ImageEntry {
+  #load(src: string, url: string): ImageEntry {
     const entry: ImageEntry = { status: 'loading' };
     this.#entries.set(src, entry);
     const image = new Image();
@@ -32,7 +35,7 @@ export class ImageCache {
       this.#entries.set(src, { status: 'failed' });
       this.#onChange();
     };
-    image.src = src;
+    image.src = url;
     return entry;
   }
 }

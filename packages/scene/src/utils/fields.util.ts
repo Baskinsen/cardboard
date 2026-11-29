@@ -1,4 +1,4 @@
-import { FIELD_KEY_MAX_LENGTH } from '../constants.ts';
+import { FIELD_KEY_MAX_LENGTH, RESERVED_FIELD_KEYS } from '../constants.ts';
 import type { FieldValues, ImageLayer, Scene, SceneField, TextLayer } from '../types.ts';
 
 export function layerText(layer: TextLayer, values: FieldValues): string {
@@ -43,10 +43,11 @@ export function toFieldKey(text: string): string {
 }
 
 export function uniqueFieldKey(base: string, taken: ReadonlySet<string>): string {
+  const unavailable = (key: string) => taken.has(key) || RESERVED_FIELD_KEYS.includes(key);
   const root = toFieldKey(base) || 'field';
-  if (!taken.has(root)) return root;
+  if (!unavailable(root)) return root;
   for (let suffix = 2; ; suffix++) {
     const candidate = `${root.slice(0, FIELD_KEY_MAX_LENGTH - String(suffix).length - 1)}_${suffix}`;
-    if (!taken.has(candidate)) return candidate;
+    if (!unavailable(candidate)) return candidate;
   }
 }

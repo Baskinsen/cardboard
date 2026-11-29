@@ -1,5 +1,7 @@
 import type { Layer, Scene } from '@cardboard/scene/types';
-import type { LayerType } from '@/types/editor.types';
+import { UPLOADED_IMAGE_MAX_SIZE } from '@/constants/editor.constants';
+import type { LayerType, Point } from '@/types/editor.types';
+import type { UploadedImage } from '@/types/upload.types';
 
 export function createLayer(type: LayerType, scene: Scene, id: string): Layer {
   const centered = (width: number, height: number) => ({
@@ -43,6 +45,36 @@ export function createLayer(type: LayerType, scene: Scene, id: string): Layer {
     type,
     name: 'Image',
     src: '',
+    fit: 'cover',
+    cornerRadius: 0,
+  };
+}
+
+export function createUploadedImageLayer(
+  image: UploadedImage,
+  scene: Scene,
+  id: string,
+  center?: Point,
+): Layer {
+  const scale = Math.min(
+    1,
+    UPLOADED_IMAGE_MAX_SIZE / image.width,
+    UPLOADED_IMAGE_MAX_SIZE / image.height,
+  );
+  const width = Math.max(1, Math.round(image.width * scale));
+  const height = Math.max(1, Math.round(image.height * scale));
+  const middle = center ?? { x: scene.width / 2, y: scene.height / 2 };
+  return {
+    id,
+    type: 'image',
+    name: 'Image',
+    x: Math.round(middle.x - width / 2),
+    y: Math.round(middle.y - height / 2),
+    width,
+    height,
+    opacity: 1,
+    visible: true,
+    src: image.src,
     fit: 'cover',
     cornerRadius: 0,
   };

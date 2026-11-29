@@ -11,6 +11,7 @@ import { NumberField } from './fields/number-field';
 import { SelectField } from './fields/select-field';
 import { ColorField } from './fields/color-field';
 import { FieldToggle } from './fields/field-toggle';
+import { ImageSourceField } from './fields/image-source-field';
 import { TextField } from './fields/text-field';
 
 const FAMILY_OPTIONS = FONT_FAMILIES.map((family) => ({ value: family, label: family }));
@@ -227,12 +228,7 @@ function ImageFields({
 }) {
   return (
     <>
-      <TextField
-        label="Image link"
-        value={layer.src}
-        placeholder="Paste an image link"
-        onChange={(src) => update({ ...layer, src }, 'src')}
-      />
+      <ImageSourceField value={layer.src} onChange={(src) => update({ ...layer, src }, 'src')} />
       <FieldToggle
         kind="image"
         field={layer.field}
