@@ -6,15 +6,16 @@ import { useId, useState } from 'react';
 
 interface FieldToggleProps {
   readonly field: LayerField | undefined;
+  readonly kind: 'text' | 'image';
   readonly suggestedKey: () => string;
   readonly onChange: (field: LayerField | undefined) => void;
 }
 
-export function FieldToggle({ field, suggestedKey, onChange }: FieldToggleProps) {
+export function FieldToggle({ field, kind, suggestedKey, onChange }: FieldToggleProps) {
   const id = useId();
   const [draft, setDraft] = useState<string | null>(null);
 
-  const handleKey = (text: string) => {
+  const handleName = (text: string) => {
     const key = toFieldKey(text);
     setDraft(text);
     if (key) onChange({ key });
@@ -28,26 +29,23 @@ export function FieldToggle({ field, suggestedKey, onChange }: FieldToggleProps)
           checked={field !== undefined}
           onChange={(event) => onChange(event.target.checked ? { key: suggestedKey() } : undefined)}
         />
-        Fill from URL
+        Changes per card
       </label>
+      <p className="text-xs text-neutral-500">
+        {field
+          ? `Each card can set its own ${kind === 'text' ? 'text' : 'image'} here. If it doesn't, this ${kind === 'text' ? 'text' : 'image'} is used.`
+          : `Turn on for content that differs from card to card, like a post title.`}
+      </p>
       {field && (
         <label htmlFor={id} className="flex flex-col gap-1 text-xs text-neutral-400">
-          URL key
-          <div className="flex items-center rounded border border-neutral-700 bg-neutral-900 px-2 focus-within:border-sky-500">
-            <span className="font-mono text-sm text-neutral-500">?</span>
-            <input
-              id={id}
-              value={draft ?? field.key}
-              onChange={(event) => handleKey(event.target.value)}
-              onBlur={() => setDraft(null)}
-              className="w-full bg-transparent py-1 font-mono text-sm text-neutral-100 focus:outline-none"
-            />
-            <span className="font-mono text-sm text-neutral-500">=…</span>
-          </div>
-          <span className="text-neutral-500">
-            Renders replace this layer with the URL&apos;s <code>?{field.key}=</code> value. Without
-            it, the layer shows what you typed.
-          </span>
+          Field name
+          <input
+            id={id}
+            value={draft ?? field.key.replace(/_/g, ' ')}
+            onChange={(event) => handleName(event.target.value)}
+            onBlur={() => setDraft(null)}
+            className="w-full rounded border border-neutral-700 bg-neutral-900 px-2 py-1 text-sm text-neutral-100 focus:border-sky-500 focus:outline-none"
+          />
         </label>
       )}
     </div>

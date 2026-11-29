@@ -139,12 +139,13 @@ function TextFields({
   return (
     <>
       <TextField
-        label={layer.field ? 'Default text' : 'Text'}
+        label="Text"
         multiline
         value={layer.text}
         onChange={(text) => update({ ...layer, text }, 'text')}
       />
       <FieldToggle
+        kind="text"
         field={layer.field}
         suggestedKey={suggestedKey}
         onChange={(field) => update({ ...layer, field }, 'field')}
@@ -227,12 +228,13 @@ function ImageFields({
   return (
     <>
       <TextField
-        label={layer.field ? 'Default image URL' : 'Image URL'}
+        label="Image link"
         value={layer.src}
-        placeholder="https://…"
+        placeholder="Paste an image link"
         onChange={(src) => update({ ...layer, src }, 'src')}
       />
       <FieldToggle
+        kind="image"
         field={layer.field}
         suggestedKey={suggestedKey}
         onChange={(field) => update({ ...layer, field }, 'field')}

@@ -82,18 +82,18 @@ test('types into a text layer directly on the canvas', async ({ page }) => {
   await expect(editor).toHaveValue('Hello canvas');
 });
 
-test('makes a layer fillable from the URL and previews a value', async ({ page }) => {
+test('makes a layer change per card and previews a value', async ({ page }) => {
   await page.goto('/editor');
-  const fields = page.getByRole('region', { name: 'URL fields' });
-  await expect(fields.getByLabel('?title=')).toBeVisible();
+  const fields = page.getByRole('region', { name: 'Card fields' });
+  await expect(fields.getByLabel('Title', { exact: true })).toBeVisible();
 
   const footer = await canvasPoint(page, 300, 525);
   await page.mouse.click(footer.x, footer.y);
-  await page.getByLabel('Fill from URL').check();
-  await expect(page.getByLabel('URL key')).toHaveValue('footer');
-  await expect(fields.getByLabel('?footer=')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Changes per card' }).check();
+  await expect(page.getByLabel('Field name')).toHaveValue('footer');
+  await expect(fields.getByLabel('Footer', { exact: true })).toBeVisible();
 
-  await fields.getByLabel('?title=').fill('Hello from Cardboard');
+  await fields.getByLabel('Title', { exact: true }).fill('Hello from Cardboard');
   await fields.getByLabel('Preview').check();
   await expect(fields.getByLabel('Preview')).toBeChecked();
 });

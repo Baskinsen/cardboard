@@ -31,8 +31,4 @@ export const HOVER_COLOR = 'rgba(56, 189, 248, 0.6)';
 
 export const GUIDE_COLOR = '#f472b6';
 
-export const FIELD_TAG_COLOR = '#fbbf24';
-
-export const FIELD_TAG_TEXT_COLOR = '#1c1917';
-
 export const EMPTY_IMAGE_COLOR = 'rgba(148, 163, 184, 0.9)';

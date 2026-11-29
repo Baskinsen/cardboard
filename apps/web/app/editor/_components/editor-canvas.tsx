@@ -33,6 +33,7 @@ export function EditorCanvas() {
     if (!canvas || !ctx) return;
 
     let needsDraw = true;
+    let fontsSettled = false;
     let frame = 0;
     const invalidate = () => {
       needsDraw = true;
@@ -41,10 +42,14 @@ export function EditorCanvas() {
     const unsubscribe = store.subscribe(invalidate);
     const observer = new ResizeObserver(invalidate);
     observer.observe(canvas);
-    loadEditorFonts().then(invalidate, invalidate);
+    const settleFonts = () => {
+      fontsSettled = true;
+      invalidate();
+    };
+    loadEditorFonts().then(settleFonts, settleFonts);
 
     const tick = () => {
-      if (needsDraw) {
+      if (needsDraw && fontsSettled) {
         needsDraw = false;
         renderFrame(canvas, ctx, store.getState(), images);
       }
