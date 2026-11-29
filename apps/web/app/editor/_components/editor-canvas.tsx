@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, type DragEvent, type MouseEvent, type PointerEvent } from 'react';
 import {
   HANDLE_CURSORS,
   HANDLE_SIZE_PX,
@@ -16,10 +16,15 @@ import { scenePoint, sceneUnit } from '@/lib/editor/pointer.util';
 import { renderFrame } from '@/lib/editor/render-frame.util';
 import { findLayer } from '@/lib/editor/scene-edit.util';
 import { snapMove, snapResize, snapTargets } from '@/lib/editor/snap.util';
-import type { Gesture } from '@/types/editor.types';
+import { firstImageFile } from '@/lib/editor/image-file.util';
+import type { Gesture, Point } from '@/types/editor.types';
 import { TextEditOverlay } from './text-edit-overlay';
 
-export function EditorCanvas() {
+interface EditorCanvasProps {
+  readonly onDropImage?: (file: File, at: Point) => void;
+}
+
+export function EditorCanvas({ onDropImage }: EditorCanvasProps) {
   const store = useEditorStoreApi();
   const width = useEditorStore((state) => state.scene.width);
   const height = useEditorStore((state) => state.scene.height);
@@ -146,6 +151,20 @@ export function EditorCanvas() {
     if (id) state.startEditing(id);
   };
 
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    if (!onDropImage || !event.dataTransfer.types.includes('Files')) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+  };
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    const file = firstImageFile(event.dataTransfer.files);
+    const canvas = canvasRef.current;
+    if (!onDropImage || !file || !canvas) return;
+    event.preventDefault();
+    onDropImage(file, scenePoint(canvas, store.getState().scene.width, event.nativeEvent));
+  };
+
   const finishGesture = (event: PointerEvent<HTMLCanvasElement>) => {
     if (!gestureRef.current) return;
     gestureRef.current = null;
@@ -159,6 +178,8 @@ export function EditorCanvas() {
     <div
       className="relative w-full max-w-[1200px] [container-type:inline-size]"
       style={{ aspectRatio: `${width} / ${height}` }}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
     >
       <canvas
         ref={canvasRef}

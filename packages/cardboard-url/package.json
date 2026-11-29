@@ -1,14 +1,30 @@
 {
   "name": "cardboard-url",
   "version": "0.0.0",
-  "private": false,
-  "description": "Build signed Cardboard card URLs",
+  "private": true,
+  "description": "Build and verify signed Cardboard card URLs",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/sign.util.d.ts",
+      "default": "./dist/sign.util.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./constants": {
+      "types": "./dist/constants.d.ts",
+      "default": "./dist/constants.js"
+    }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc --noEmit",
+    "test": "vitest run"
   }
 }

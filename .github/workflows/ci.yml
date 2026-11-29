@@ -20,13 +20,28 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
 
-  e2e:
+  api-e2e:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: cardboard
+          POSTGRES_PASSWORD: cardboard
+          POSTGRES_DB: cardboard
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U cardboard"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
       DATABASE_URL: postgres://cardboard:cardboard@localhost:5432/cardboard
-      BETTER_AUTH_URL: http://localhost:3000
-      GITHUB_CLIENT_ID: ci-placeholder
-      GITHUB_CLIENT_SECRET: ci-placeholder
+      R2_ACCOUNT_ID: ci-placeholder
+      R2_ACCESS_KEY_ID: ci-placeholder
+      R2_SECRET_ACCESS_KEY: ci-placeholder
+      R2_UPLOADS_BUCKET: ci-uploads
+      R2_RENDERS_BUCKET: ci-renders
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -35,7 +50,34 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: echo "RENDER_SIGNING_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: pnpm turbo run build --filter=@cardboard/api^...
+      - run: pnpm db:migrate
+      - run: pnpm --filter @cardboard/api test:e2e
+
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://cardboard:cardboard@localhost:5432/cardboard
+      BETTER_AUTH_URL: http://localhost:3000
+      GITHUB_CLIENT_ID: ci-placeholder
+      GITHUB_CLIENT_SECRET: ci-placeholder
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      R2_ACCOUNT_ID: ci-placeholder
+      R2_ACCESS_KEY_ID: ci-placeholder
+      R2_SECRET_ACCESS_KEY: ci-placeholder
+      R2_UPLOADS_BUCKET: ci-uploads
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "RENDER_SIGNING_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: pnpm turbo run build --filter=@cardboard/web^...
       - run: pnpm --filter @cardboard/web exec playwright install --with-deps chromium
       - run: pnpm --filter @cardboard/web test:e2e

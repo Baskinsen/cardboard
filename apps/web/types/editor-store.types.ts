@@ -1,5 +1,6 @@
 import type { Box, Fill, Layer, Scene } from '@cardboard/scene/types';
-import type { Guide, History, LayerOrderDirection, LayerType } from '@/types/editor.types';
+import type { Guide, History, LayerOrderDirection, LayerType, Point } from '@/types/editor.types';
+import type { UploadedImage } from '@/types/upload.types';
 
 export interface EditorInit {
   readonly templateId: string | null;
@@ -29,6 +30,7 @@ export interface EditorActions {
   updateLayer(layer: Layer, coalesceKey?: string): void;
   setBackground(fill: Fill, coalesceKey?: string): void;
   addLayer(type: LayerType): void;
+  addUploadedImage(image: UploadedImage, center?: Point): void;
   removeLayer(id: string): void;
   moveLayer(id: string, direction: LayerOrderDirection): void;
   nudge(dx: number, dy: number): void;

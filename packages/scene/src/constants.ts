@@ -10,6 +10,8 @@ export const FIELD_KEY_PATTERN = /^[a-z0-9_]{1,40}$/;
 
 export const FIELD_KEY_MAX_LENGTH = 40;
 
+export const RESERVED_FIELD_KEYS: readonly string[] = ['s'];
+
 export const HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
 export const SCENE_VERSION = 2;

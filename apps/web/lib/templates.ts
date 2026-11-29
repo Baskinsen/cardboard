@@ -1,6 +1,6 @@
 import 'server-only';
 import { templates, type Template } from '@cardboard/db/schema';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { TEMPLATE_LIST_LIMIT } from '@/constants/template.constants';
 import { getDb } from '@/lib/db';
 import type { TemplateSummary, TemplateValues } from '@/types/template.types';
@@ -36,7 +36,7 @@ export async function updateTemplate(
 ): Promise<boolean> {
   const rows = await getDb()
     .update(templates)
-    .set({ name: values.name, scene: values.scene })
+    .set({ name: values.name, scene: values.scene, version: sql`${templates.version} + 1` })
     .where(and(eq(templates.id, id), eq(templates.userId, userId)))
     .returning({ id: templates.id });
   return rows.length > 0;

@@ -8,6 +8,8 @@ export const HANDLE_SIZE_PX = 10;
 
 export const MIN_LAYER_SIZE = 8;
 
+export const UPLOADED_IMAGE_MAX_SIZE = 480;
+
 export const NUDGE_STEP = 1;
 
 export const NUDGE_STEP_LARGE = 10;

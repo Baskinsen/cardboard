@@ -72,5 +72,6 @@ describe('field keys', () => {
   it('adds a number when the key is already used', () => {
     expect(uniqueFieldKey('Title', new Set(['title', 'title_2']))).toBe('title_3');
     expect(uniqueFieldKey('', new Set())).toBe('field');
+    expect(uniqueFieldKey('S', new Set())).toBe('s_2');
   });
 });
