@@ -1,12 +1,13 @@
 {
-  "description": "Blog-post card: {{title}}, {{author}} and a rounded {{avatar}} image, plus a cover-fitted photo",
+  "description": "Blog-post card: title, author and a rounded avatar filled from URL fields, plus a cover-fitted photo",
   "values": {
     "title": "Hit testing on a 2D canvas, explained",
-    "author": "Ada Lovelace",
+    "author": "by Ada Lovelace",
     "avatar": "fixture:avatar",
     "photo": "fixture:photo"
   },
   "scene": {
+    "version": 2,
     "background": { "type": "solid", "color": "#111827" },
     "layers": [
       {
@@ -16,7 +17,8 @@
         "y": 0,
         "width": 480,
         "height": 630,
-        "src": "{{photo}}",
+        "src": "",
+        "field": { "key": "photo" },
         "fit": "cover"
       },
       {
@@ -26,7 +28,8 @@
         "y": 96,
         "width": 600,
         "height": 330,
-        "text": "{{title}}",
+        "text": "Title",
+        "field": { "key": "title" },
         "fontFamily": "Inter",
         "fontWeight": 700,
         "fontSize": 64,
@@ -41,7 +44,8 @@
         "y": 486,
         "width": 72,
         "height": 72,
-        "src": "{{avatar}}",
+        "src": "",
+        "field": { "key": "avatar" },
         "cornerRadius": 36
       },
       {
@@ -51,7 +55,8 @@
         "y": 486,
         "width": 500,
         "height": 72,
-        "text": "by {{author}}",
+        "text": "by Author",
+        "field": { "key": "author" },
         "fontFamily": "Inter",
         "fontSize": 28,
         "minFontSize": 20,

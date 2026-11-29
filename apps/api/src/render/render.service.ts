@@ -1,11 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { drawScene } from '@cardboard/scene/draw';
 import { parseScene } from '@cardboard/scene/parse';
-import type {
-  PlaceholderValues,
-  Scene,
-  SceneContext,
-} from '@cardboard/scene/types';
+import type { FieldValues, Scene, SceneContext } from '@cardboard/scene/types';
 import { type Canvas, createCanvas, type Image } from '@napi-rs/canvas';
 import {
   RENDER_CHECK_SCENE,
@@ -19,7 +15,7 @@ export class RenderService {
 
   renderPng(
     scene: Scene,
-    values: PlaceholderValues,
+    values: FieldValues,
     images: ReadonlyMap<string, Image | Canvas>,
   ): Buffer {
     const canvas = createCanvas(scene.width, scene.height);

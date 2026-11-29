@@ -64,17 +64,22 @@ describe('drawScene', () => {
     ]);
   });
 
-  it('substitutes placeholders before drawing text', () => {
-    const { ctx, calls } = recordingContext();
-    drawScene(
-      ctx,
-      parseScene({ ...base, layers: [{ ...textLayer, id: 't', text: 'Hi {{name}}' }] }),
-      {
-        values: { name: 'Ada' },
-        images: new Map(),
-      },
-    );
-    expect(calls).toContain('fillText Hi Ada alpha=1');
+  it('draws the URL value for a field layer and the typed text otherwise', () => {
+    const scene = parseScene({
+      ...base,
+      layers: [
+        { ...textLayer, id: 't', text: 'Default title', field: { key: 'title' } },
+        { ...textLayer, id: 'f', text: 'cardboard.dev' },
+      ],
+    });
+    const withValue = recordingContext();
+    drawScene(withValue.ctx, scene, { values: { title: 'Ada' }, images: new Map() });
+    expect(withValue.calls).toContain('fillText Ada alpha=1');
+    expect(withValue.calls).toContain('fillText cardboard.dev alpha=1');
+
+    const withoutValue = recordingContext();
+    drawScene(withoutValue.ctx, scene, { values: {}, images: new Map() });
+    expect(withoutValue.calls).toContain('fillText Default title alpha=1');
   });
 
   it('adds every gradient stop', () => {

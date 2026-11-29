@@ -1,4 +1,5 @@
 export const RENDER_CHECK_SCENE = {
+  version: 2,
   background: {
     type: 'linear-gradient',
     angle: 135,
@@ -15,7 +16,8 @@ export const RENDER_CHECK_SCENE = {
       y: 80,
       width: 1040,
       height: 340,
-      text: '{{title}}',
+      text: 'Title',
+      field: { key: 'title' },
       fontFamily: 'Inter',
       fontWeight: 700,
       fontSize: 80,

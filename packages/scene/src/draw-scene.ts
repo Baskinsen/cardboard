@@ -9,9 +9,9 @@ import type {
   SceneImage,
   TextLayer,
 } from './types.ts';
+import { layerImageSource, layerText } from './utils/fields.util.ts';
 import { fontString } from './utils/font.util.ts';
 import { gradientLine, placeImage, textAnchorX } from './utils/geometry.util.ts';
-import { substitutePlaceholders } from './utils/placeholders.util.ts';
 import { layoutText } from './utils/text-layout.util.ts';
 
 export function drawScene<TImage extends SceneImage>(
@@ -69,7 +69,7 @@ function drawText<TImage extends SceneImage>(
   layer: TextLayer,
   data: RenderData<TImage>,
 ): void {
-  const text = substitutePlaceholders(layer.text, data.values);
+  const text = layerText(layer, data.values);
   const layout = layoutText(text, layer, layer, (value, size) => {
     ctx.font = fontString(layer.fontFamily, layer.fontWeight, size);
     return ctx.measureText(value).width;
@@ -98,7 +98,7 @@ function drawImageLayer<TImage extends SceneImage>(
   layer: ImageLayer,
   data: RenderData<TImage>,
 ): void {
-  const image = data.images.get(substitutePlaceholders(layer.src, data.values).trim());
+  const image = data.images.get(layerImageSource(layer, data.values));
   if (!image) return;
 
   if (layer.cornerRadius > 0) {

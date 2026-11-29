@@ -2,6 +2,7 @@
   "description": "Solid background with a title that wraps onto two lines at full size",
   "values": {},
   "scene": {
+    "version": 2,
     "background": { "type": "solid", "color": "#0f172a" },
     "layers": [
       {

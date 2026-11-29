@@ -4,7 +4,7 @@ import { fontFilesOnDisk } from '@cardboard/fonts/node';
 import { type Canvas, createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { z } from 'zod';
 import { drawScene } from '../src/draw-scene.ts';
-import type { PlaceholderValues, SceneContext } from '../src/types.ts';
+import type { FieldValues, SceneContext } from '../src/types.ts';
 import { parseScene } from '../src/utils/parse-scene.util.ts';
 
 const fixtureFileSchema = z.object({
@@ -17,7 +17,7 @@ export const FIXTURES_DIR = new URL('../fixtures/', import.meta.url);
 
 export interface Fixture {
   readonly name: string;
-  readonly values: PlaceholderValues;
+  readonly values: FieldValues;
   readonly scene: unknown;
 }
 
