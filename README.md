@@ -67,7 +67,7 @@ Browser editor ──► drawScene(ctx, scene, data) ◄── NestJS render API
 | Data     | Postgres + Drizzle ORM; Cloudflare R2 for uploads and rendered PNGs                         |
 | Auth     | Better Auth with GitHub sign-in                                                             |
 | Tests    | Vitest, image snapshot tests, Playwright, Supertest                                         |
-| Hosting  | Brimble (Docker images for web and API, managed Postgres)                                   |
+| Hosting  | Vercel (web and API), Neon Postgres, Cloudflare R2                                          |
 
 ```
 apps/web               Next.js: landing, docs, dashboard, editor
@@ -98,9 +98,13 @@ Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, plus
 
 ## Deploying
 
-`apps/api/Dockerfile` and `apps/web/Dockerfile` build from the repository root, and
-`brimble.toml` describes both services (Dockerfile paths, watch paths, ports, health checks and
-the secrets each needs). The API runs database migrations before it starts.
+Both apps deploy to Vercel as two projects from this repository: Root Directory `apps/web`, and
+`apps/api` (its `vercel.json` builds the shared packages and runs database migrations). Postgres
+is Neon; set `DATABASE_URL` to the pooled connection and `DATABASE_URL_UNPOOLED` to the direct
+one. `.env.example` lists every variable.
+
+To host elsewhere, `apps/api/Dockerfile` and `apps/web/Dockerfile` build from the repository
+root; the API image runs migrations before it starts.
 
 ## Docs
 
