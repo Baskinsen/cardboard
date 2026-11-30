@@ -1,11 +1,10 @@
-import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
-import { auth } from '@/lib/auth';
+import { getSession } from '@/lib/auth';
 import { createViewUrl } from '@/lib/storage';
 import { findUploadKey } from '@/lib/uploads';
 
 export async function GET(_request: Request, { params }: RouteContext<'/uploads/[id]'>) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (!session) return new NextResponse(null, { status: 401 });
 
   const { id } = await params;

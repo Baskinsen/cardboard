@@ -1,12 +1,11 @@
-import { headers } from 'next/headers';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { auth } from '@/lib/auth';
+import { getSession } from '@/lib/auth';
 import { SignInButton } from './components/auth-buttons';
 
 export default async function Home() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (session) redirect('/dashboard');
 
   return (

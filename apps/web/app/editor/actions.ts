@@ -3,10 +3,9 @@
 import { migrateScene } from '@cardboard/scene/migrate';
 import { sceneSchema } from '@cardboard/scene/schema';
 import { revalidatePath } from 'next/cache';
-import { headers } from 'next/headers';
 import { z } from 'zod';
 import { TEMPLATE_NAME_MAX_LENGTH } from '@/constants/template.constants';
-import { auth } from '@/lib/auth';
+import { getSession } from '@/lib/auth';
 import { insertTemplate, updateTemplate } from '@/lib/templates';
 import type { SaveTemplateResult } from '@/types/template.types';
 
@@ -17,7 +16,7 @@ const saveTemplateInputSchema = z.object({
 });
 
 export async function saveTemplate(input: unknown): Promise<SaveTemplateResult> {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (!session) return { ok: false, error: 'Sign in to save your card.' };
 
   const parsed = saveTemplateInputSchema.safeParse(input);

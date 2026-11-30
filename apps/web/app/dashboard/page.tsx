@@ -1,12 +1,11 @@
 import { parseScene } from '@cardboard/scene/parse';
 import { Plus } from 'lucide-react';
-import { headers } from 'next/headers';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { SignOutButton } from '@/app/components/auth-buttons';
 import { StarterGallery } from '@/components/cards/starter-gallery';
 import { Button } from '@/components/ui/button';
-import { auth } from '@/lib/auth';
+import { getSession } from '@/lib/auth';
 import { listStarters } from '@/lib/starters';
 import { listTemplates } from '@/lib/templates';
 import type { TemplateCardData } from '@/types/template.types';
@@ -22,7 +21,7 @@ function toCardData(template: Awaited<ReturnType<typeof listTemplates>>[number])
 }
 
 export default async function DashboardPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (!session) redirect('/');
 
   const templates = (await listTemplates(session.user.id)).map(toCardData);

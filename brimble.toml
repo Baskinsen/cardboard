@@ -1,0 +1,70 @@
+[services.cardboard-api]
+type = "web"
+
+[services.cardboard-api.build]
+dockerfile = "apps/api/Dockerfile"
+watch = [
+  "apps/api/**",
+  "packages/**",
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "turbo.json",
+  "tsconfig.base.json",
+  "brimble.toml",
+]
+
+[services.cardboard-api.deploy]
+port = 3001
+health = "/health"
+
+[services.cardboard-api.env]
+R2_UPLOADS_BUCKET = "cardboard-uploader"
+R2_RENDERS_BUCKET = "cardboard-renderer"
+TRUST_PROXY_HOPS = "1"
+
+[services.cardboard-api.secrets]
+required = [
+  "DATABASE_URL",
+  "RENDER_SIGNING_SECRET",
+  "R2_ACCOUNT_ID",
+  "R2_ACCESS_KEY_ID",
+  "R2_SECRET_ACCESS_KEY",
+]
+
+[services.cardboard-web]
+type = "web"
+
+[services.cardboard-web.build]
+dockerfile = "apps/web/Dockerfile"
+watch = [
+  "apps/web/**",
+  "packages/**",
+  "package.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "turbo.json",
+  "tsconfig.base.json",
+  "brimble.toml",
+]
+
+[services.cardboard-web.deploy]
+port = 3000
+health = "/api/health"
+
+[services.cardboard-web.env]
+BETTER_AUTH_URL = "https://cardboard.ayooluwa.me"
+CARDBOARD_API_URL = "https://api.cardboard.ayooluwa.me"
+R2_UPLOADS_BUCKET = "cardboard-uploader"
+
+[services.cardboard-web.secrets]
+required = [
+  "DATABASE_URL",
+  "BETTER_AUTH_SECRET",
+  "GITHUB_CLIENT_ID",
+  "GITHUB_CLIENT_SECRET",
+  "RENDER_SIGNING_SECRET",
+  "R2_ACCOUNT_ID",
+  "R2_ACCESS_KEY_ID",
+  "R2_SECRET_ACCESS_KEY",
+]

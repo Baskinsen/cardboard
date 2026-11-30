@@ -1,10 +1,9 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { auth } from '@/lib/auth';
+import { getSession } from '@/lib/auth';
 import { rotateUserSigningKey, userSigningKey } from '@/lib/signing-keys';
 import { findStarter } from '@/lib/starters';
 import { deleteTemplate, insertTemplate } from '@/lib/templates';
@@ -13,7 +12,7 @@ import type { SigningKeyResult } from '@/types/signing-key.types';
 const idSchema = z.string().min(1).max(100);
 
 async function requireUserId(): Promise<string | null> {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   return session?.user.id ?? null;
 }
 
