@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nestjs",
+  "regions": ["cle1"],
   "buildCommand": "cd ../.. && pnpm turbo run build --filter=@cardboard/api... && node packages/db/dist/migrate.js"
 }
