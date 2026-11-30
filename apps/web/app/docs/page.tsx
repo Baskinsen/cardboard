@@ -8,7 +8,7 @@ import { cardMetadata } from '@/lib/card-metadata';
 export function generateMetadata(): Promise<Metadata> {
   return cardMetadata(
     'Cardboard docs',
-    'Card URLs, fields, signing keys, the cardboard-url package and caching.',
+    'Card URLs, fields, signing keys, the cardboard-url package, signing in any language and caching.',
   );
 }
 
@@ -18,6 +18,7 @@ const SECTIONS = [
   ['fields', 'Fields'],
   ['signing', 'Signing keys'],
   ['package', 'cardboard-url'],
+  ['without-package', 'Without the package'],
   ['meta', 'Meta tags'],
   ['caching', 'Caching'],
   ['images', 'Images'],
@@ -124,6 +125,47 @@ const image = buildCardUrl({
             <p>
               It runs on Node.js 18 or later and throws a clear error if the key is missing. Next.js
               users can return the URL from <code>generateMetadata</code> as an Open Graph image.
+            </p>
+          </Section>
+
+          <Section id="without-package" title="Without the package">
+            <p>
+              The package is optional. Every link needs its signature, but there are three ways to
+              get one.
+            </p>
+            <h3 className="font-medium">Copy the link from the editor</h3>
+            <p>
+              Fill in the fields in the editor, open Share and copy the image link. It comes signed,
+              so it can go straight into a page&apos;s <code>og:image</code> tag. This suits pages
+              whose text rarely changes, like a home, about or landing page.
+            </p>
+            <h3 className="font-medium">Sign links in any language</h3>
+            <p>
+              The signature is an HMAC-SHA256 of the template id, a line break, and the fields
+              sorted by name, URL-encoded and joined as <code>key=value&amp;key=value</code>. It is
+              made with your signing key, encoded as base64url without padding, and added as{' '}
+              <code>s</code>. For example, in Python:
+            </p>
+            <Code>{`import base64, hashlib, hmac
+from urllib.parse import quote
+
+def card_url(template_id: str, fields: dict[str, str], secret: str) -> str:
+    enc = lambda v: quote(v, safe="-_.!~*'()")
+    query = "&".join(f"{enc(k)}={enc(fields[k])}" for k in sorted(fields))
+    digest = hmac.new(secret.encode(), f"{template_id}\\n{query}".encode(), hashlib.sha256).digest()
+    sig = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
+    return f"https://api.cardboard.ayooluwa.me/api/card/{template_id}?{query}&s={sig}"`}</Code>
+            <p>
+              PHP, Ruby, Go and others work the same way with their built-in HMAC. The one detail to
+              match is the URL-encoding: it must match JavaScript&apos;s{' '}
+              <code>encodeURIComponent</code>, which leaves letters, digits and{' '}
+              <code>- _ . ! ~ * &apos; ( )</code> as they are and encodes everything else, spaces as{' '}
+              <code>%20</code>.
+            </p>
+            <h3 className="font-medium">Cards without fields</h3>
+            <p>
+              If a template has no fields, its link signs only the template id. Copy it once from
+              the editor and reuse it everywhere.
             </p>
           </Section>
 
