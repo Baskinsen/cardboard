@@ -2,7 +2,7 @@
 
 import { drawScene } from '@cardboard/scene/draw';
 import { resolveImageSources } from '@cardboard/scene/fields';
-import type { Scene } from '@cardboard/scene/types';
+import type { FieldValues, Scene } from '@cardboard/scene/types';
 import { useEffect, useRef } from 'react';
 import { loadEditorFonts } from '@/lib/editor/fonts.util';
 import { ImageCache } from '@/lib/editor/image-cache';
@@ -13,11 +13,14 @@ interface CardThumbnailProps {
   readonly scene: Scene;
   readonly label: string;
   readonly className?: string;
+  readonly values?: FieldValues;
 }
+
+const NO_VALUES: FieldValues = {};
 
 const THUMBNAIL_WIDTH = 600;
 
-export function CardThumbnail({ scene, label, className }: CardThumbnailProps) {
+export function CardThumbnail({ scene, label, className, values = NO_VALUES }: CardThumbnailProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -32,8 +35,8 @@ export function CardThumbnail({ scene, label, className }: CardThumbnailProps) {
       canvas.width = THUMBNAIL_WIDTH;
       canvas.height = Math.round(scene.height * scale);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      const images = cache.resolve(resolveImageSources(scene, {}), browserImageUrl);
-      drawScene<HTMLImageElement>(ctx, scene, { values: {}, images });
+      const images = cache.resolve(resolveImageSources(scene, values), browserImageUrl);
+      drawScene<HTMLImageElement>(ctx, scene, { values, images });
     };
     const cache = new ImageCache(draw);
     loadEditorFonts().then(draw, draw);
@@ -41,7 +44,7 @@ export function CardThumbnail({ scene, label, className }: CardThumbnailProps) {
     return () => {
       cancelled = true;
     };
-  }, [scene]);
+  }, [scene, values]);
 
   return (
     <canvas
