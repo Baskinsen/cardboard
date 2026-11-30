@@ -6,7 +6,7 @@ export default defineConfig({
     alias: [{ find: /^@\//, replacement: fileURLToPath(new URL('./', import.meta.url)) }],
   },
   test: {
-    include: ['lib/**/*.test.ts', 'stores/**/*.test.ts'],
+    include: ['lib/**/*.test.ts', 'stores/**/*.test.ts', 'constants/**/*.test.ts'],
     environment: 'node',
   },
 });
