@@ -3,12 +3,15 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { getSession } from '@/lib/auth';
+import { FRAMEWORK_GUIDES, LANGUAGE_GUIDES } from '@/constants/docs-guides.constants';
 import { cardMetadata } from '@/lib/card-metadata';
+import { CodeBlock } from './_components/code-block';
+import { GuideTabs } from './_components/guide-tabs';
 
 export function generateMetadata(): Promise<Metadata> {
   return cardMetadata(
     'Cardboard docs',
-    'Card URLs, fields, signing keys, the cardboard-url package, signing in any language and caching.',
+    'Card URLs, fields, signing keys, guides for JavaScript frameworks and other languages, and caching.',
   );
 }
 
@@ -18,7 +21,9 @@ const SECTIONS = [
   ['fields', 'Fields'],
   ['signing', 'Signing keys'],
   ['package', 'cardboard-url'],
+  ['frameworks', 'Framework guides'],
   ['without-package', 'Without the package'],
+  ['languages', 'Other languages'],
   ['meta', 'Meta tags'],
   ['caching', 'Caching'],
   ['images', 'Images'],
@@ -31,14 +36,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       {children}
     </section>
-  );
-}
-
-function Code({ children }: { children: string }) {
-  return (
-    <pre className="overflow-x-auto rounded-lg border bg-muted/40 p-4 font-mono text-sm leading-relaxed">
-      {children}
-    </pre>
   );
 }
 
@@ -81,7 +78,7 @@ export default async function DocsPage() {
 
           <Section id="urls" title="Card URLs">
             <p>Every card URL has the same shape:</p>
-            <Code>{`https://api.cardboard.ayooluwa.me/api/card/<template-id>?<field>=<value>&s=<signature>`}</Code>
+            <CodeBlock>{`https://api.cardboard.ayooluwa.me/api/card/<template-id>?<field>=<value>&s=<signature>`}</CodeBlock>
             <ul className="list-disc space-y-1 pl-5">
               <li>The template id comes from the editor (Share → In your code).</li>
               <li>
@@ -113,18 +110,33 @@ export default async function DocsPage() {
           </Section>
 
           <Section id="package" title="cardboard-url">
-            <Code>{`npm install cardboard-url`}</Code>
-            <Code>{`import { buildCardUrl } from 'cardboard-url';
+            <CodeBlock>{`npm install cardboard-url`}</CodeBlock>
+            <CodeBlock>{`import { buildCardUrl } from 'cardboard-url';
 
 const image = buildCardUrl({
   baseUrl: 'https://api.cardboard.ayooluwa.me',
   templateId: 'your-template-id',
   secret: process.env.CARDBOARD_SIGNING_KEY,
   fields: { title: post.title },
-});`}</Code>
+});`}</CodeBlock>
             <p>
               It runs on Node.js 18 or later and throws a clear error if the key is missing. Next.js
               users can return the URL from <code>generateMetadata</code> as an Open Graph image.
+            </p>
+          </Section>
+
+          <Section id="frameworks" title="Framework guides">
+            <p>
+              Sign links on the server, where your signing key lives, and put them in the
+              page&apos;s head. Each guide uses <code>cardboard-url</code>; replace{' '}
+              <code>getPost</code> with however your site loads a page.
+            </p>
+            <GuideTabs guides={FRAMEWORK_GUIDES} label="Framework" />
+            <p>
+              Sites rendered only in the browser, like a plain React or Vue app, can&apos;t give
+              each page its own preview: social sites don&apos;t run JavaScript when they fetch a
+              link. Use one of the frameworks above, or put one link copied from the editor in{' '}
+              <code>index.html</code>.
             </p>
           </Section>
 
@@ -144,23 +156,14 @@ const image = buildCardUrl({
               The signature is an HMAC-SHA256 of the template id, a line break, and the fields
               sorted by name, URL-encoded and joined as <code>key=value&amp;key=value</code>. It is
               made with your signing key, encoded as base64url without padding, and added as{' '}
-              <code>s</code>. For example, in Python:
-            </p>
-            <Code>{`import base64, hashlib, hmac
-from urllib.parse import quote
-
-def card_url(template_id: str, fields: dict[str, str], secret: str) -> str:
-    enc = lambda v: quote(v, safe="-_.!~*'()")
-    query = "&".join(f"{enc(k)}={enc(fields[k])}" for k in sorted(fields))
-    digest = hmac.new(secret.encode(), f"{template_id}\\n{query}".encode(), hashlib.sha256).digest()
-    sig = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
-    return f"https://api.cardboard.ayooluwa.me/api/card/{template_id}?{query}&s={sig}"`}</Code>
-            <p>
-              PHP, Ruby, Go and others work the same way with their built-in HMAC. The one detail to
-              match is the URL-encoding: it must match JavaScript&apos;s{' '}
-              <code>encodeURIComponent</code>, which leaves letters, digits and{' '}
+              <code>s</code>. The one detail to match is the URL-encoding: it must match
+              JavaScript&apos;s <code>encodeURIComponent</code>, which leaves letters, digits and{' '}
               <code>- _ . ! ~ * &apos; ( )</code> as they are and encodes everything else, spaces as{' '}
-              <code>%20</code>.
+              <code>%20</code>. Ready-made versions for Python, Ruby, PHP, Go and Java are under{' '}
+              <a href="#languages" className="underline underline-offset-4">
+                Other languages
+              </a>
+              .
             </p>
             <h3 className="font-medium">Cards without fields</h3>
             <p>
@@ -169,12 +172,20 @@ def card_url(template_id: str, fields: dict[str, str], secret: str) -> str:
             </p>
           </Section>
 
+          <Section id="languages" title="Other languages">
+            <p>
+              Each guide has a small signing function to copy into your project, and an example of
+              using it. They produce exactly the same links as <code>cardboard-url</code>.
+            </p>
+            <GuideTabs guides={LANGUAGE_GUIDES} label="Language" />
+          </Section>
+
           <Section id="meta" title="Meta tags">
-            <Code>{`<meta property="og:image" content="IMAGE_URL" />
+            <CodeBlock>{`<meta property="og:image" content="IMAGE_URL" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="IMAGE_URL" />`}</Code>
+<meta name="twitter:image" content="IMAGE_URL" />`}</CodeBlock>
             <p>
               In HTML, write <code>&amp;</code> as <code>&amp;amp;</code> inside the attribute. The
               Share dialog does this for you.
