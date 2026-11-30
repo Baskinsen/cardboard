@@ -38,7 +38,7 @@ export function createStarterScene(): Scene {
         y: 500,
         width: 1040,
         height: 50,
-        text: 'cardboard.dev',
+        text: 'yoursite.com',
         fontFamily: 'JetBrains Mono',
         fontSize: 28,
         minFontSize: 20,

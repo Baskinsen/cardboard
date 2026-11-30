@@ -1,11 +1,10 @@
 'use server';
 
 import { buildCardUrl } from 'cardboard-url';
-import { headers } from 'next/headers';
 import { z } from 'zod';
 import { MAX_UPLOAD_BYTES, UPLOAD_CONTENT_TYPES } from '@/constants/upload.constants';
-import { auth } from '@/lib/auth';
-import { env } from '@/lib/env';
+import { getSession } from '@/lib/auth';
+import { getEnv } from '@/lib/env';
 import { userSigningKey } from '@/lib/signing-keys';
 import { createUploadUrl } from '@/lib/storage';
 import { findTemplate } from '@/lib/templates';
@@ -28,7 +27,7 @@ const cardLinkSchema = z.object({
 });
 
 export async function createImageUpload(input: unknown): Promise<CreateUploadResult> {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (!session) return { ok: false, error: 'Sign in to upload images.' };
 
   const parsed = uploadRequestSchema.safeParse(input);
@@ -41,7 +40,7 @@ export async function createImageUpload(input: unknown): Promise<CreateUploadRes
 }
 
 export async function createCardLink(input: unknown): Promise<ShareLinkResult> {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getSession();
   if (!session) return { ok: false, error: 'Sign in to get a link.' };
 
   const parsed = cardLinkSchema.safeParse(input);
@@ -52,10 +51,10 @@ export async function createCardLink(input: unknown): Promise<ShareLinkResult> {
 
   return {
     ok: true,
-    baseUrl: env.NEXT_PUBLIC_API_URL,
+    baseUrl: getEnv().CARDBOARD_API_URL,
     templateId: template.id,
     url: buildCardUrl({
-      baseUrl: env.NEXT_PUBLIC_API_URL,
+      baseUrl: getEnv().CARDBOARD_API_URL,
       templateId: template.id,
       secret: await userSigningKey(session.user.id),
       fields: parsed.data.fields,

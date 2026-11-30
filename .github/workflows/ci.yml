@@ -62,7 +62,7 @@ jobs:
       BETTER_AUTH_URL: http://localhost:3000
       GITHUB_CLIENT_ID: ci-placeholder
       GITHUB_CLIENT_SECRET: ci-placeholder
-      NEXT_PUBLIC_API_URL: http://localhost:3001
+      CARDBOARD_API_URL: http://localhost:3001
       R2_ACCOUNT_ID: ci-placeholder
       R2_ACCESS_KEY_ID: ci-placeholder
       R2_SECRET_ACCESS_KEY: ci-placeholder

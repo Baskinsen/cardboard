@@ -1,5 +1,5 @@
 import { Injectable, Logger, type OnModuleInit } from '@nestjs/common';
-import { fontFilesOnDisk } from '@cardboard/fonts/node';
+import { embeddedFonts } from '@cardboard/fonts/embedded';
 import { GlobalFonts } from '@napi-rs/canvas';
 import { FontRegistrationError } from '../common/errors/font-registration.error.js';
 
@@ -8,9 +8,8 @@ export class FontsService implements OnModuleInit {
   private readonly logger = new Logger(FontsService.name);
 
   onModuleInit(): void {
-    const fonts = fontFilesOnDisk();
-    for (const font of fonts)
-      GlobalFonts.registerFromPath(font.path, font.faceName);
+    const fonts = embeddedFonts();
+    for (const font of fonts) GlobalFonts.register(font.data, font.faceName);
     const registered = new Set(
       GlobalFonts.families.map((family) => family.family),
     );

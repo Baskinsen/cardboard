@@ -3,7 +3,7 @@ import { deriveSigningKey, FIRST_SIGNING_KEY_VERSION } from '@cardboard/keys/der
 import { signingKeys } from '@cardboard/db/schema';
 import { eq, sql } from 'drizzle-orm';
 import { getDb } from '@/lib/db';
-import { env } from '@/lib/env';
+import { getEnv } from '@/lib/env';
 
 async function currentVersion(userId: string): Promise<number> {
   const [row] = await getDb()
@@ -15,7 +15,7 @@ async function currentVersion(userId: string): Promise<number> {
 }
 
 export async function userSigningKey(userId: string): Promise<string> {
-  return deriveSigningKey(env.RENDER_SIGNING_SECRET, userId, await currentVersion(userId));
+  return deriveSigningKey(getEnv().RENDER_SIGNING_SECRET, userId, await currentVersion(userId));
 }
 
 export async function rotateUserSigningKey(userId: string): Promise<string> {
@@ -28,7 +28,7 @@ export async function rotateUserSigningKey(userId: string): Promise<string> {
     })
     .returning({ version: signingKeys.version });
   return deriveSigningKey(
-    env.RENDER_SIGNING_SECRET,
+    getEnv().RENDER_SIGNING_SECRET,
     userId,
     row?.version ?? FIRST_SIGNING_KEY_VERSION + 1,
   );

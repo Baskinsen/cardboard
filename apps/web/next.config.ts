@@ -1,6 +1,10 @@
+import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
+  devIndicators: false,
+  outputFileTracingRoot: fileURLToPath(new URL('../../', import.meta.url)),
   turbopack: {
     rules: {
       '*.css': {

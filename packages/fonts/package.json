@@ -17,14 +17,18 @@
       "types": "./dist/node.d.ts",
       "default": "./dist/node.js"
     },
-    "./files/*": "./files/*"
+    "./files/*": "./files/*",
+    "./embedded": {
+      "types": "./dist/embedded.d.ts",
+      "default": "./dist/embedded.js"
+    }
   },
   "files": [
     "dist",
     "files"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/embed-fonts.ts",
     "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
     "typecheck": "tsc -p tsconfig.build.json --noEmit"
   }
