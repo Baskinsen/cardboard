@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SignInButton } from '@/app/components/auth-buttons';
 import { ApiStatusPill } from '@/components/landing/api-status-pill';
+import { ThemeSwitch } from '@/components/theme/theme-switch';
 import { Button } from '@/components/ui/button';
 
 export function SiteHeader({ signedIn, apiUp }: { signedIn: boolean; apiUp?: boolean }) {
@@ -19,6 +20,7 @@ export function SiteHeader({ signedIn, apiUp }: { signedIn: boolean; apiUp?: boo
         <Button asChild variant="ghost" size="sm">
           <Link href="/docs">Docs</Link>
         </Button>
+        <ThemeSwitch className="mx-2" />
         {signedIn ? (
           <Button asChild size="sm">
             <Link href="/dashboard">Dashboard</Link>

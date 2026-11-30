@@ -7,6 +7,7 @@ import { SignInButton } from '@/app/components/auth-buttons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
+import { ThemeSwitch } from '@/components/theme/theme-switch';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useEditorStore } from '@/hooks/use-editor-store';
 import { ShareDialog } from './share-dialog';
@@ -84,6 +85,7 @@ export function Toolbar({ signedIn, onSave, saving, onPickImage, uploading }: To
         Redo
       </Button>
       <div className="ml-auto flex items-center gap-3">
+        <ThemeSwitch />
         <span role="status" className="text-xs text-muted-foreground">
           {saving ? 'Saving…' : unsaved ? 'Unsaved changes' : 'Saved'}
         </span>

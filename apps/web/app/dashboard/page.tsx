@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { SignOutButton } from '@/app/components/auth-buttons';
+import { ThemeSwitch } from '@/components/theme/theme-switch';
 import { StarterGallery } from '@/components/cards/starter-gallery';
 import { Button } from '@/components/ui/button';
 import { getSession } from '@/lib/auth';
@@ -33,6 +34,7 @@ export default async function DashboardPage() {
           Cardboard
         </Link>
         <div className="flex items-center gap-3">
+          <ThemeSwitch />
           <span className="text-sm text-muted-foreground">{session.user.name}</span>
           <SignOutButton />
         </div>

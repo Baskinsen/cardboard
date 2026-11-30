@@ -42,7 +42,7 @@ export function FeatureGrid() {
             <Terminal className="size-3.5" />
             cardboard-url
           </span>
-          <div className="overflow-hidden rounded-lg border bg-black/40">
+          <div className="overflow-hidden rounded-lg border bg-muted/50">
             <div className="flex items-center gap-1.5 border-b px-3 py-2">
               <span className="size-2 rounded-full bg-muted-foreground/40" />
               <span className="size-2 rounded-full bg-muted-foreground/40" />

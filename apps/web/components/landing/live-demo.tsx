@@ -64,7 +64,7 @@ export function LiveDemo({ scene, initialFields, initialUrl }: LiveDemoProps) {
   return (
     <div className="overflow-hidden rounded-2xl border bg-card/60 shadow-2xl shadow-black/40">
       <div className="flex items-center gap-3 border-b px-4 py-3">
-        <span className="inline-flex items-center gap-1.5 font-code text-[11px] text-emerald-400">
+        <span className="inline-flex items-center gap-1.5 font-code text-[11px] text-emerald-600 dark:text-emerald-400">
           <span aria-hidden className="animate-status size-1.5 rounded-full bg-emerald-400" />
           LIVE
         </span>
