@@ -7,18 +7,18 @@ import {
   StreamableFile,
   UseGuards,
 } from '@nestjs/common';
-import { ThrottlerGuard } from '@nestjs/throttler';
 import type { Response } from 'express';
 import {
   CARD_CACHE_CONTROL,
   CARD_CACHE_STATUS_HEADER,
 } from '../common/constants/card.constants.js';
+import { RateLimitGuard } from '../common/guards/rate-limit.guard.js';
 import { CardQueryPipe } from '../common/pipes/card-query.pipe.js';
 import type { CardQuery } from '../types/card.types.js';
 import { CardService } from './card.service.js';
 
 @Controller('api/card')
-@UseGuards(ThrottlerGuard)
+@UseGuards(RateLimitGuard)
 export class CardController {
   constructor(private readonly card: CardService) {}
 
