@@ -11,4 +11,8 @@ async function bootstrap() {
   app.set('trust proxy', config.get('TRUST_PROXY_HOPS', { infer: true }));
   await app.listen(config.get('PORT', { infer: true }));
 }
-await bootstrap();
+
+bootstrap().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});
