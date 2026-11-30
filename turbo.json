@@ -1,6 +1,22 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "ui": "stream",
+  "globalPassThroughEnv": [
+    "DATABASE_URL",
+    "DATABASE_URL_UNPOOLED",
+    "BETTER_AUTH_SECRET",
+    "BETTER_AUTH_URL",
+    "GITHUB_CLIENT_ID",
+    "GITHUB_CLIENT_SECRET",
+    "RENDER_SIGNING_SECRET",
+    "CARDBOARD_API_URL",
+    "R2_ACCOUNT_ID",
+    "R2_ACCESS_KEY_ID",
+    "R2_SECRET_ACCESS_KEY",
+    "R2_UPLOADS_BUCKET",
+    "R2_RENDERS_BUCKET",
+    "TRUST_PROXY_HOPS"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
