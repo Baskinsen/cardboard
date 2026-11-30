@@ -195,3 +195,13 @@
     animation: status-pulse 2.4s ease-in-out infinite;
   }
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}

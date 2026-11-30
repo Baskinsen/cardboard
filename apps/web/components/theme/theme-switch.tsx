@@ -1,6 +1,6 @@
 'use client';
 
-import { setTheme, useTheme } from '@/hooks/use-theme';
+import { toggleTheme, useTheme } from '@/hooks/use-theme';
 import { cn } from '@/lib/utils';
 
 export function ThemeSwitch({ className }: { className?: string }) {
@@ -16,7 +16,10 @@ export function ThemeSwitch({ className }: { className?: string }) {
       aria-checked={dark}
       aria-label={label}
       title={label}
-      onClick={() => setTheme(dark ? 'light' : 'dark')}
+      onClick={(event) => {
+        const box = event.currentTarget.getBoundingClientRect();
+        toggleTheme({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+      }}
       className={cn(
         'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-300 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
         dark ? 'border-indigo-300/20 bg-[#2b2766]' : 'border-sky-400/40 bg-[#9fd6f6]',
