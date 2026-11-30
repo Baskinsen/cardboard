@@ -1,7 +1,7 @@
 'use client';
 
 import type { Scene } from '@cardboard/scene/types';
-import { Copy, ExternalLink } from 'lucide-react';
+import { Copy, ExternalLink, ImageIcon, Square, Type } from 'lucide-react';
 import Image from 'next/image';
 import { useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
@@ -22,6 +22,14 @@ interface LiveDemoProps {
 }
 
 const LINK_DELAY_MS = 600;
+
+const LAYERS = [
+  ['Title', Type, true],
+  ['Author', Type, true],
+  ['Date', Type, true],
+  ['Avatar', ImageIcon, true],
+  ['Background', Square, false],
+] as const;
 
 const FIELDS = [
   ['title', 'Title'],
@@ -62,66 +70,80 @@ export function LiveDemo({ scene, initialFields, initialUrl }: LiveDemoProps) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card/60 shadow-2xl shadow-black/40">
-      <div className="flex items-center gap-3 border-b px-4 py-3">
-        <span className="inline-flex items-center gap-1.5 font-code text-[11px] text-emerald-600 dark:text-emerald-400">
-          <span aria-hidden className="animate-status size-1.5 rounded-full bg-emerald-400" />
-          LIVE
+    <div className="overflow-hidden rounded-xl border bg-card shadow-[0_24px_48px_-28px_oklch(0_0_0/0.45)]">
+      <div className="flex items-center gap-3 border-b px-4 py-2.5">
+        <span className="text-sm font-medium">Demo card</span>
+        <span className="font-code text-[11px] text-muted-foreground">1200 × 630</span>
+        <span className="ml-auto flex gap-1">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Copy image link"
+            onClick={copy}
+            disabled={!url}
+          >
+            <Copy />
+          </Button>
+          <Button asChild variant="ghost" size="icon-sm" aria-label="Open image" disabled={!url}>
+            <a href={url ?? undefined} target="_blank" rel="noreferrer">
+              <ExternalLink />
+            </a>
+          </Button>
         </span>
-        <code
-          aria-label="Request"
-          className="min-w-0 flex-1 truncate rounded-md border bg-background/60 px-3 py-1.5 font-code text-xs text-muted-foreground"
-        >
-          {url ? requestLine(url) : 'GET /api/card/…'}
-        </code>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Copy image link"
-          onClick={copy}
-          disabled={!url}
-        >
-          <Copy />
-        </Button>
-        <Button asChild variant="ghost" size="icon-sm" aria-label="Open image" disabled={!url}>
-          <a href={url ?? undefined} target="_blank" rel="noreferrer">
-            <ExternalLink />
-          </a>
-        </Button>
       </div>
-      <div className="grid gap-6 p-5 lg:grid-cols-[18rem_1fr]">
-        <div className="flex flex-col gap-4">
-          {FIELDS.map(([key, label]) => (
-            <div key={key} className="flex flex-col gap-1.5">
-              <Label
-                htmlFor={`demo-${key}`}
-                className="font-code text-[11px] text-muted-foreground"
-              >
-                ?{key}=<span className="sr-only">{label}</span>
-              </Label>
-              <Input
-                id={`demo-${key}`}
-                aria-label={label}
-                value={fields[key]}
-                maxLength={DEMO_FIELD_MAX_LENGTH}
-                onChange={(event) => update(key, event.target.value)}
-              />
-            </div>
-          ))}
-          <p className="text-xs text-muted-foreground">
-            The preview redraws as you type. A moment later the server renders the same card from
-            its URL.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid lg:grid-cols-[16rem_1fr]">
+        <aside className="flex flex-col gap-6 border-b p-4 lg:border-r lg:border-b-0">
+          <div className="flex flex-col gap-1.5">
+            <p className="text-xs font-medium text-muted-foreground">Layers</p>
+            <ul className="flex flex-col text-sm">
+              {LAYERS.map(([name, Icon, changes]) => (
+                <li key={name} className="flex items-center gap-2 rounded-md px-1.5 py-1">
+                  <Icon className="size-3.5 text-muted-foreground" />
+                  {name}
+                  {changes && (
+                    <span
+                      role="img"
+                      aria-label="Changes per card"
+                      title="Changes per card"
+                      className="size-1.5 rounded-full bg-selection"
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className="text-xs font-medium text-muted-foreground">Card fields</p>
+            {FIELDS.map(([key, label]) => (
+              <div key={key} className="flex flex-col gap-1.5">
+                <Label htmlFor={`demo-${key}`} className="text-xs">
+                  {label}
+                </Label>
+                <Input
+                  id={`demo-${key}`}
+                  value={fields[key]}
+                  maxLength={DEMO_FIELD_MAX_LENGTH}
+                  onChange={(event) => update(key, event.target.value)}
+                  className="h-8"
+                />
+              </div>
+            ))}
+          </div>
+        </aside>
+        <div className="bg-dot-grid grid content-start gap-6 p-6 sm:grid-cols-2">
           <figure className="flex flex-col gap-2">
-            <CardThumbnail scene={scene} values={fields} label="Live preview of the card" />
-            <figcaption className="font-code text-[11px] text-muted-foreground">
-              canvas · browser
+            <CardThumbnail
+              scene={scene}
+              values={fields}
+              label="Live preview of the card"
+              className="shadow-md"
+            />
+            <figcaption className="text-xs text-muted-foreground">
+              Canvas preview, as you type
             </figcaption>
           </figure>
           <figure className="flex flex-col gap-2">
-            <div className="aspect-[1200/630] overflow-hidden rounded-md bg-muted">
+            <div className="aspect-[1200/630] overflow-hidden rounded-md bg-muted shadow-md">
               {url && (
                 <Image
                   unoptimized
@@ -142,16 +164,16 @@ export function LiveDemo({ scene, initialFields, initialUrl }: LiveDemoProps) {
                 />
               )}
             </div>
-            <figcaption className="flex flex-wrap gap-1.5 font-code text-[11px] text-muted-foreground">
-              {['200', 'image/png', '1200×630', loadMs === null ? 'cached' : `${loadMs} ms`].map(
-                (chip) => (
-                  <span key={chip} className="rounded border px-1.5 py-0.5">
-                    {chip}
-                  </span>
-                ),
-              )}
+            <figcaption className="text-xs text-muted-foreground">
+              Rendered by the API{loadMs !== null && ` in ${loadMs} ms`}
             </figcaption>
           </figure>
+          <p
+            className="truncate font-code text-[11px] text-muted-foreground sm:col-span-2"
+            title={url ?? undefined}
+          >
+            {url ? requestLine(url) : 'GET /api/card/…'}
+          </p>
         </div>
       </div>
     </div>

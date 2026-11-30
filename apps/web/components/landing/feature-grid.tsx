@@ -1,6 +1,5 @@
 import { DatabaseZap, Lock, PenTool, Terminal } from 'lucide-react';
 import { FEATURES } from '@/constants/landing.constants';
-import { Eyebrow } from './eyebrow';
 
 const ICONS = [PenTool, Lock, DatabaseZap] as const;
 
@@ -17,7 +16,6 @@ export function FeatureGrid() {
   return (
     <section aria-labelledby="features" className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <Eyebrow>02 / Under the hood</Eyebrow>
         <h2 id="features" className="max-w-2xl font-display text-4xl tracking-tight">
           One renderer, in the browser and on the server.
         </h2>

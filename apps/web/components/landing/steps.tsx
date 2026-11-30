@@ -1,11 +1,9 @@
 import { HOW_IT_WORKS } from '@/constants/landing.constants';
-import { Eyebrow } from './eyebrow';
 
 export function Steps() {
   return (
     <section aria-labelledby="how" className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-start">
       <div className="flex flex-col gap-5">
-        <Eyebrow>01 / How it works</Eyebrow>
         <h2 id="how" className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
           Design once.
           <br />

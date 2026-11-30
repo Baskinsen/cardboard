@@ -1,46 +1,44 @@
 import Link from 'next/link';
+import { CropMarks } from '@/components/brand/crop-marks';
+import { Ruler } from '@/components/brand/ruler';
+import { SelectionFrame } from '@/components/brand/selection-frame';
 import { Button } from '@/components/ui/button';
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="bg-dot-grid relative isolate overflow-hidden border-b">
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
-      >
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_0%,oklch(0.72_0.16_292/0.22),transparent_70%)]"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[conic-gradient(from_200deg_at_50%_-10%,transparent_0deg,oklch(1_0_0/0.07)_18deg,transparent_36deg)]"
-        />
-        <div aria-hidden className="bg-grain absolute inset-0 -z-10 opacity-40 mix-blend-overlay" />
-      </div>
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 pt-20 pb-16 text-center sm:pt-28">
-        <h1 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-tight text-balance sm:text-7xl">
-          <span className="text-muted-foreground">Design your social cards once,</span> then render
-          any of them from a{' '}
-          <span className="relative inline-block">
-            URL.
-            <span
-              aria-hidden
-              className="absolute -bottom-2 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-brand/0 via-brand to-brand"
-            />
-            <span
-              aria-hidden
-              className="absolute -right-1.5 -bottom-[11px] size-2.5 rounded-full bg-brand"
-            />
-          </span>
-        </h1>
-        <p className="max-w-2xl text-lg text-muted-foreground">
-          Cardboard is for developers and writers who need Open Graph and Twitter images for every
-          blog post, docs page and launch, without opening a design tool each time.
+        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_50%_at_50%_45%,var(--background),transparent)]"
+      />
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-6 pt-14 pb-16 sm:pt-20">
+        <div className="grid w-full max-w-5xl grid-cols-[auto_1fr]">
+          <span aria-hidden className="hidden size-7 sm:block" />
+          <Ruler orientation="horizontal" length={1200} step={100} className="hidden sm:block" />
+          <Ruler orientation="vertical" length={630} step={90} className="hidden sm:block" />
+          <div className="relative col-span-2 sm:col-span-1">
+            <div className="relative flex flex-col items-center justify-center gap-6 rounded-[3px] border bg-board px-6 py-14 text-center shadow-[0_1px_0_var(--hairline),0_24px_48px_-24px_oklch(0_0_0/0.35)] sm:aspect-[1200/630] sm:px-14 sm:py-0">
+              <CropMarks />
+              <p className="font-code text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+                Untitled card
+              </p>
+              <h1 className="max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl">
+                <span className="text-muted-foreground">Design your social cards once,</span> then
+                render any of them from a <SelectionFrame label="Title">URL.</SelectionFrame>
+              </h1>
+            </div>
+            <p className="absolute -bottom-6 right-0 font-code text-[10px] text-muted-foreground">
+              1200 × 630
+            </p>
+          </div>
+        </div>
+        <p className="max-w-2xl text-center text-lg text-muted-foreground">
+          Cardboard is a blank board for Open Graph and Twitter images. Design a card once, then let
+          every blog post, docs page and launch render its own from a URL.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Button asChild size="lg">
-            <Link href="/editor">Try the editor</Link>
+            <Link href="/editor">Start with a blank card</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             <Link href="/templates">Browse templates</Link>

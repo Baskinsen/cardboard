@@ -1,19 +1,6 @@
-export const API_STATUS_TIMEOUT_MS = 1500;
-
 export const GITHUB_URL = 'https://github.com/Baskinsen/cardboard';
 
 export const NPM_URL = 'https://www.npmjs.com/package/cardboard-url';
-
-export const PIPELINE_STEPS = [
-  'scene.validated',
-  'signature.verified',
-  'template.loaded',
-  'cache.memory',
-  'fonts.registered',
-  'images.fetched',
-  'canvas.drawn',
-  'png.1200x630',
-] as const;
 
 export const HOW_IT_WORKS = [
   {

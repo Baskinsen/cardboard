@@ -3,6 +3,7 @@
 import { Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useTransition } from 'react';
+import { Board } from '@/components/brand/board';
 import { CardThumbnail } from '@/components/cards/card-thumbnail';
 import {
   AlertDialog,
@@ -26,15 +27,21 @@ export function TemplateCard({ template }: { template: TemplateCardData }) {
     <li className="group flex flex-col gap-2">
       <Link
         href={`/editor/${template.id}`}
-        className="block rounded-md ring-offset-background transition hover:ring-2 hover:ring-ring"
+        className="block rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
-        {template.scene ? (
-          <CardThumbnail scene={template.scene} label={`Preview of ${template.name}`} />
-        ) : (
-          <div className="flex aspect-[1200/630] items-center justify-center rounded-md bg-muted text-xs text-muted-foreground">
-            Preview unavailable
-          </div>
-        )}
+        <Board>
+          {template.scene ? (
+            <CardThumbnail
+              scene={template.scene}
+              label={`Preview of ${template.name}`}
+              className="rounded-none"
+            />
+          ) : (
+            <div className="flex aspect-[1200/630] items-center justify-center rounded-md bg-muted text-xs text-muted-foreground">
+              Preview unavailable
+            </div>
+          )}
+        </Board>
       </Link>
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
