@@ -1,9 +1,26 @@
 {
   "name": "cardboard-url",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Build and verify signed Cardboard card URLs",
+  "version": "0.1.0",
+  "description": "Build signed Cardboard card URLs for Open Graph and Twitter images",
+  "license": "MIT",
+  "keywords": [
+    "open-graph",
+    "og-image",
+    "social-card",
+    "twitter-card",
+    "cardboard"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Baskinsen/cardboard.git",
+    "directory": "packages/cardboard-url"
+  },
+  "homepage": "https://github.com/Baskinsen/cardboard/tree/main/packages/cardboard-url#readme",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/sign.util.d.ts",
@@ -19,12 +36,15 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
     "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc --noEmit",
     "test": "vitest run"
-  }
+  },
+  "private": false
 }

@@ -7,13 +7,22 @@ import {
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { ImageRefusedError } from '../errors/image-refused.error.js';
+import { InvalidSignatureError } from '../errors/invalid-signature.error.js';
 import { InvalidTemplateError } from '../errors/invalid-template.error.js';
 import { TemplateNotFoundError } from '../errors/template-not-found.error.js';
 
 type DomainError =
-  TemplateNotFoundError | InvalidTemplateError | ImageRefusedError;
+  | InvalidSignatureError
+  | TemplateNotFoundError
+  | InvalidTemplateError
+  | ImageRefusedError;
 
-@Catch(TemplateNotFoundError, InvalidTemplateError, ImageRefusedError)
+@Catch(
+  InvalidSignatureError,
+  TemplateNotFoundError,
+  InvalidTemplateError,
+  ImageRefusedError,
+)
 export class DomainExceptionFilter implements ExceptionFilter<DomainError> {
   private readonly logger = new Logger(DomainExceptionFilter.name);
 
@@ -33,6 +42,7 @@ export class DomainExceptionFilter implements ExceptionFilter<DomainError> {
   }
 
   private status(error: DomainError): number {
+    if (error instanceof InvalidSignatureError) return HttpStatus.FORBIDDEN;
     if (error instanceof TemplateNotFoundError) return HttpStatus.NOT_FOUND;
     if (error instanceof ImageRefusedError)
       return HttpStatus.UNPROCESSABLE_ENTITY;

@@ -24,8 +24,7 @@ export class CardQueryPipe implements PipeTransform<unknown, CardQuery> {
     if (!result.success) {
       throw new BadRequestException(z.prettifyError(result.error));
     }
-    return Object.fromEntries(
-      Object.entries(result.data).filter(([key]) => key !== SIGNATURE_PARAM),
-    );
+    const { [SIGNATURE_PARAM]: signature, ...fields } = result.data;
+    return { fields, signature: signature ?? null };
   }
 }

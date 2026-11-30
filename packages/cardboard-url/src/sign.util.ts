@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { CARD_PATH, SIGNATURE_PARAM } from './constants.ts';
+import { MissingSigningKeyError } from './errors.ts';
 import type { CardFields, CardUrlInput } from './types.ts';
 
 export function canonicalFields(fields: CardFields): string {
@@ -28,8 +29,12 @@ export function verifyCardSignature(
 }
 
 export function buildCardUrl({ baseUrl, templateId, secret, fields = {} }: CardUrlInput): string {
+  if (!secret) throw new MissingSigningKeyError();
   const query = canonicalFields(fields);
   const signature = cardSignature(secret, templateId, fields);
   const path = `${CARD_PATH}/${encodeURIComponent(templateId)}`;
   return `${baseUrl.replace(/\/+$/, '')}${path}?${query ? `${query}&` : ''}${SIGNATURE_PARAM}=${signature}`;
 }
+
+export { MissingSigningKeyError } from './errors.ts';
+export type { CardFields, CardUrlInput } from './types.ts';

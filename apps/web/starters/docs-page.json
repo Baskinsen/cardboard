@@ -1,0 +1,80 @@
+{
+  "id": "docs-page",
+  "name": "Docs page",
+  "description": "Section and page title for documentation sites",
+  "scene": {
+    "version": 2,
+    "background": {
+      "type": "linear-gradient",
+      "angle": 160,
+      "stops": [
+        { "offset": 0, "color": "#0b1120" },
+        { "offset": 1, "color": "#1e293b" }
+      ]
+    },
+    "layers": [
+      {
+        "id": "accent",
+        "name": "Accent",
+        "type": "rect",
+        "x": 80,
+        "y": 96,
+        "width": 6,
+        "height": 438,
+        "fill": { "type": "solid", "color": "#38bdf8" },
+        "cornerRadius": 3
+      },
+      {
+        "id": "section",
+        "name": "Section",
+        "type": "text",
+        "x": 112,
+        "y": 96,
+        "width": 980,
+        "height": 44,
+        "text": "Getting started",
+        "field": { "key": "section" },
+        "fontFamily": "JetBrains Mono",
+        "fontWeight": 400,
+        "fontSize": 28,
+        "minFontSize": 20,
+        "maxLines": 1,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "title",
+        "name": "Title",
+        "type": "text",
+        "x": 112,
+        "y": 160,
+        "width": 980,
+        "height": 270,
+        "text": "Render social cards from a URL",
+        "field": { "key": "title" },
+        "fontFamily": "Inter",
+        "fontWeight": 700,
+        "fontSize": 72,
+        "minFontSize": 40,
+        "maxLines": 3,
+        "color": "#f8fafc"
+      },
+      {
+        "id": "site",
+        "name": "Site",
+        "type": "text",
+        "x": 112,
+        "y": 474,
+        "width": 700,
+        "height": 60,
+        "text": "docs.example.com",
+        "fontFamily": "JetBrains Mono",
+        "fontWeight": 400,
+        "fontSize": 26,
+        "minFontSize": 18,
+        "maxLines": 1,
+        "color": "#94a3b8",
+        "verticalAlign": "bottom"
+      }
+    ]
+  }
+}

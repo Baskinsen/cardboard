@@ -1,0 +1,22 @@
+{
+  "name": "@cardboard/keys",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Derives each user's card signing key from the server's master secret",
+  "type": "module",
+  "exports": {
+    "./derive": {
+      "types": "./dist/derive-key.util.d.ts",
+      "default": "./dist/derive-key.util.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc --noEmit",
+    "test": "vitest run"
+  }
+}

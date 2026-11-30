@@ -16,6 +16,7 @@
     "@aws-sdk/s3-request-presigner": "^3.1179.0",
     "@cardboard/db": "workspace:*",
     "@cardboard/fonts": "workspace:*",
+    "@cardboard/keys": "workspace:*",
     "@cardboard/scene": "workspace:*",
     "better-auth": "^1.7.28",
     "cardboard-url": "workspace:*",

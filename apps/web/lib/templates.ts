@@ -7,7 +7,12 @@ import type { TemplateSummary, TemplateValues } from '@/types/template.types';
 
 export async function listTemplates(userId: string): Promise<TemplateSummary[]> {
   return getDb()
-    .select({ id: templates.id, name: templates.name, updatedAt: templates.updatedAt })
+    .select({
+      id: templates.id,
+      name: templates.name,
+      updatedAt: templates.updatedAt,
+      scene: templates.scene,
+    })
     .from(templates)
     .where(eq(templates.userId, userId))
     .orderBy(desc(templates.updatedAt))
@@ -37,6 +42,14 @@ export async function updateTemplate(
   const rows = await getDb()
     .update(templates)
     .set({ name: values.name, scene: values.scene, version: sql`${templates.version} + 1` })
+    .where(and(eq(templates.id, id), eq(templates.userId, userId)))
+    .returning({ id: templates.id });
+  return rows.length > 0;
+}
+
+export async function deleteTemplate(userId: string, id: string): Promise<boolean> {
+  const rows = await getDb()
+    .delete(templates)
     .where(and(eq(templates.id, id), eq(templates.userId, userId)))
     .returning({ id: templates.id });
   return rows.length > 0;
