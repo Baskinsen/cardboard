@@ -7,6 +7,7 @@ import { FRAMEWORK_GUIDES, LANGUAGE_GUIDES } from '@/constants/docs-guides.const
 import { cardMetadata } from '@/lib/card-metadata';
 import { CodeBlock } from './_components/code-block';
 import { GuideTabs } from './_components/guide-tabs';
+import { InstallTabs } from './_components/install-tabs';
 
 export function generateMetadata(): Promise<Metadata> {
   return cardMetadata(
@@ -110,7 +111,7 @@ export default async function DocsPage() {
           </Section>
 
           <Section id="package" title="cardboard-url">
-            <CodeBlock>{`npm install cardboard-url`}</CodeBlock>
+            <InstallTabs />
             <CodeBlock>{`import { buildCardUrl } from 'cardboard-url';
 
 const image = buildCardUrl({

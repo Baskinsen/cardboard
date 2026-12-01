@@ -6,6 +6,12 @@ filling in the card's fields from your code.
 
 ```bash
 npm install cardboard-url
+# or
+pnpm add cardboard-url
+# or
+yarn add cardboard-url
+# or
+bun add cardboard-url
 ```
 
 ## Usage
