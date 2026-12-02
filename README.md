@@ -38,7 +38,9 @@ image you design is exactly the image the API returns.
   link, the meta tags and a code example.
 - **`cardboard-url`**: an npm package to build signed links from your own server.
 
-![Editor](docs/images/editor.png)
+![Editor with the Blog post starter](docs/images/editor.png)
+
+![Templates page](docs/images/templates.png)
 
 ## How it works
 
