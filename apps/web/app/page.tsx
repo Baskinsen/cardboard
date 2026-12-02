@@ -8,6 +8,7 @@ import { Manifesto } from '@/components/landing/manifesto';
 import { OpenSource } from '@/components/landing/open-source';
 import { Steps } from '@/components/landing/steps';
 import { SiteFooter } from '@/components/site/site-footer';
+import { StructuredData } from '@/components/seo/structured-data';
 import { SiteHeader } from '@/components/site/site-header';
 import { DEMO_DEFAULT_FIELDS, DEMO_STARTER_ID } from '@/constants/demo.constants';
 import { getSession } from '@/lib/auth';
@@ -31,6 +32,7 @@ export default async function Home() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <StructuredData />
       <SiteHeader signedIn={false} />
       <Hero />
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-20 px-6 pt-20 pb-24">

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { StarterGallery } from '@/components/cards/starter-gallery';
 import { SiteFooter } from '@/components/site/site-footer';
+import { StructuredData } from '@/components/seo/structured-data';
 import { SiteHeader } from '@/components/site/site-header';
 import { getSession } from '@/lib/auth';
+import { TEMPLATES_CRUMBS } from '@/constants/seo.constants';
 import { cardMetadata } from '@/lib/card-metadata';
 import { listStarters } from '@/lib/starters';
 
@@ -14,6 +16,7 @@ export default async function TemplatesPage() {
   const signedIn = (await getSession()) !== null;
   return (
     <div className="flex min-h-dvh flex-col">
+      <StructuredData crumbs={TEMPLATES_CRUMBS} />
       <SiteHeader signedIn={signedIn} />
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-10">
         <div>

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/site/site-footer';
+import { StructuredData } from '@/components/seo/structured-data';
 import { SiteHeader } from '@/components/site/site-header';
 import { getSession } from '@/lib/auth';
+import { DOCS_CRUMBS } from '@/constants/seo.constants';
 import { FRAMEWORK_GUIDES, LANGUAGE_GUIDES } from '@/constants/docs-guides.constants';
 import { cardMetadata } from '@/lib/card-metadata';
 import { CodeBlock } from './_components/code-block';
@@ -44,6 +46,7 @@ export default async function DocsPage() {
   const signedIn = (await getSession()) !== null;
   return (
     <div className="flex min-h-dvh flex-col">
+      <StructuredData crumbs={DOCS_CRUMBS} />
       <SiteHeader signedIn={signedIn} />
       <div className="mx-auto grid w-full max-w-6xl flex-1 gap-10 px-6 py-10 lg:grid-cols-[12rem_1fr]">
         <nav aria-label="On this page" className="hidden lg:block">
